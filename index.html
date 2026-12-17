@@ -112,6 +112,16 @@
   .card{background:var(--paper);padding:26px;border:1px solid var(--line)}
   .furniture li{display:block}
   .furniture li strong{font-weight:600}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .charts h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:16px}
+  .bar{display:grid;grid-template-columns:minmax(150px,46%) 1fr 32px;align-items:center;gap:12px;font-size:14px;padding:5px 0}
+  .bar .lbl{color:var(--ink)}
+  .bar .trk{height:10px;background:#e2d5c7}
+  .bar .fill{display:block;height:100%;background:var(--accent)}
+  .bar .val{font-weight:600;text-align:right}
+  .analogues{margin-top:40px;color:var(--muted);font-size:15px;max-width:900px}
+  .analogues strong{color:var(--ink)}
+  .before .cap span{color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:56px 0 70px;font-size:15px;color:var(--muted)}
   footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
   footer strong{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
@@ -133,6 +143,7 @@
     .intro,.furniture,.boards{grid-template-columns:1fr;gap:36px}
     .zones{grid-template-columns:1fr 1fr}
     .stats,.cards{grid-template-columns:1fr 1fr}
+    .charts{grid-template-columns:1fr}
     .levels{grid-template-columns:1fr}
     .gallery{grid-template-columns:1fr 1fr}
     .gallery .w3,.gallery .w2,.gallery .w4{grid-column:span 1}
@@ -152,6 +163,8 @@
     <li><a href="#project">Project</a></li>
     <li><a href="#visuals">Visuals</a></li>
     <li><a href="#boards">Boards</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#presentation">Presentation</a></li>
     <li><a href="#album">Album</a></li>
   </ul>
 </nav>
@@ -213,6 +226,52 @@
       <div><div class="big">120</div><p>visitors at once, planned with circulation and safety norms for the shelter zone</p></div>
       <div><div class="big">3</div><p>levels, including a new mezzanine built into the tall second floor</p></div>
       <div><div class="big">1</div><p>doorway removed: the open grid of columns allowed flexible zoning with minimal demolition</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Research</div><h2>What 55 people asked for</h2></div>
+      <p>A survey of 55 respondents of different ages and backgrounds shaped which zones the center includes and where they sit. Numbers show how many people chose each option.</p>
+    </div>
+    <div class="charts">
+      <div><h3>Activities they want in a cultural space</h3><div class="bar"><span class="lbl">Visiting an exhibition space</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">35</span></div>
+<div class="bar"><span class="lbl">Art activities, such as drawing</span><span class="trk"><span class="fill" style="width:83%"></span></span><span class="val">29</span></div>
+<div class="bar"><span class="lbl">Film screenings and lectures</span><span class="trk"><span class="fill" style="width:77%"></span></span><span class="val">27</span></div>
+<div class="bar"><span class="lbl">Working or studying in a calm atmosphere</span><span class="trk"><span class="fill" style="width:69%"></span></span><span class="val">24</span></div>
+<div class="bar"><span class="lbl">Board and video games</span><span class="trk"><span class="fill" style="width:66%"></span></span><span class="val">23</span></div>
+<div class="bar"><span class="lbl">Reading books and materials</span><span class="trk"><span class="fill" style="width:60%"></span></span><span class="val">21</span></div>
+<div class="bar"><span class="lbl">Photo and video shooting</span><span class="trk"><span class="fill" style="width:57%"></span></span><span class="val">20</span></div>
+<div class="bar"><span class="lbl">Working with textiles</span><span class="trk"><span class="fill" style="width:23%"></span></span><span class="val">8</span></div>
+<div class="bar"><span class="lbl">Creating audio content</span><span class="trk"><span class="fill" style="width:23%"></span></span><span class="val">8</span></div></div>
+      <div><h3>What matters most in the space and services</h3><div class="bar"><span class="lbl">A modern, stylish interior</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">40</span></div>
+<div class="bar"><span class="lbl">Rest and relaxation zones</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">40</span></div>
+<div class="bar"><span class="lbl">A place to eat and order coffee</span><span class="trk"><span class="fill" style="width:92%"></span></span><span class="val">37</span></div>
+<div class="bar"><span class="lbl">Comfortable places to work or study</span><span class="trk"><span class="fill" style="width:85%"></span></span><span class="val">34</span></div>
+<div class="bar"><span class="lbl">Quiet rooms for focused work</span><span class="trk"><span class="fill" style="width:65%"></span></span><span class="val">26</span></div>
+<div class="bar"><span class="lbl">Rooms for group classes</span><span class="trk"><span class="fill" style="width:50%"></span></span><span class="val">20</span></div>
+<div class="bar"><span class="lbl">A shelter</span><span class="trk"><span class="fill" style="width:48%"></span></span><span class="val">19</span></div>
+<div class="bar"><span class="lbl">Being able to come with pets</span><span class="trk"><span class="fill" style="width:45%"></span></span><span class="val">18</span></div>
+<div class="bar"><span class="lbl">Lockers for personal belongings</span><span class="trk"><span class="fill" style="width:40%"></span></span><span class="val">16</span></div>
+<div class="bar"><span class="lbl">Access to equipment (PCs, TVs)</span><span class="trk"><span class="fill" style="width:40%"></span></span><span class="val">16</span></div>
+<div class="bar"><span class="lbl">Accessibility for people with limited mobility</span><span class="trk"><span class="fill" style="width:38%"></span></span><span class="val">15</span></div>
+<div class="bar"><span class="lbl">Children’s zones</span><span class="trk"><span class="fill" style="width:35%"></span></span><span class="val">14</span></div></div>
+    </div>
+    <p class="analogues"><strong>Reference projects studied:</strong> Jam Factory Art Center (Lviv), Tabakalera (San Sebastián), La Friche la Belle de Mai (Marseille), Färgfabriken (Stockholm), Pakhuis de Zwijger (Amsterdam), Zollverein (Essen), Fabryka Sztuki (Łódź).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Starting point</div><h2>From abandoned warehouse to concept</h2></div>
+      <p>The building today, and the design concept built from the brick stepped and arched details of the main factory facade.</p>
+    </div>
+    <div class="boards before">
+      <div class="board"><button data-full="extra/before.jpg"><img loading="lazy" src="extra/before.jpg" alt="Photos of the warehouse in its current abandoned state"></button><div class="cap">The building today <span>Photo survey</span></div></div>
+      <div class="board"><button data-full="extra/concept.jpg"><img loading="lazy" src="extra/concept.jpg" alt="Design concept moodboard with stepped and arched motifs"></button><div class="cap">Design concept <span>Facade motifs, palette, furniture</span></div></div>
     </div>
   </div>
 </section>
@@ -305,6 +364,16 @@
   </div>
 </section>
 
+<section id="presentation" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Defence presentation</div><h2>The presentation, slide by slide</h2></div>
+      <p>The slides shown at the thesis defence, from the relevance of the topic to the final board.</p>
+    </div>
+    <div class="album deck" id="deckGrid"></div>
+  </div>
+</section>
+
 <section id="album">
   <div class="wrap">
     <div class="sec-head">
@@ -344,6 +413,16 @@
     b.dataset.full = `album/page-${n}.jpg`;
     b.innerHTML = `<img loading="lazy" src="album/thumbs/page-${n}.jpg" alt="Album sheet ${i}"><span>Sheet ${i}</span>`;
     grid.appendChild(b);
+  }
+
+  const deck = document.getElementById('deckGrid');
+  for (let i = 1; i <= 38; i++) {
+    if (i === 5 || i === 6) continue;
+    const n = String(i).padStart(2, '0');
+    const b = document.createElement('button');
+    b.dataset.full = `slides/slide-${n}.jpg`;
+    b.innerHTML = `<img loading="lazy" src="slides/thumbs/slide-${n}.jpg" alt="Presentation slide ${i}"><span>Slide ${i}</span>`;
+    deck.appendChild(b);
   }
 
   // lightbox, grouped by section
