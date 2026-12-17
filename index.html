@@ -99,6 +99,19 @@
   .furniture li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
   .furniture li span{color:var(--muted)}
 
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:36px}
+  .stats .big{font-family:"Instrument Serif",serif;font-size:72px;line-height:1;color:var(--accent)}
+  .stats p{color:var(--muted);font-size:15px;margin-top:8px}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .level{border-top:2px solid var(--accent);padding-top:18px}
+  .level .n{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .level h3,.card h3{font-family:Inter,sans-serif;font-size:18px;font-weight:600;margin:8px 0;letter-spacing:0}
+  .level p,.card p{color:var(--muted);font-size:15px}
+  .soft{background:#efe6dc}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--paper);padding:26px;border:1px solid var(--line)}
+  .furniture li{display:block}
+  .furniture li strong{font-weight:600}
   footer{border-top:1px solid var(--line);padding:56px 0 70px;font-size:15px;color:var(--muted)}
   footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
   footer strong{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
@@ -119,6 +132,8 @@
     .fact:nth-child(3){padding-left:0;border-left:0}
     .intro,.furniture,.boards{grid-template-columns:1fr;gap:36px}
     .zones{grid-template-columns:1fr 1fr}
+    .stats,.cards{grid-template-columns:1fr 1fr}
+    .levels{grid-template-columns:1fr}
     .gallery{grid-template-columns:1fr 1fr}
     .gallery .w3,.gallery .w2,.gallery .w4{grid-column:span 1}
     .gallery{grid-auto-rows:180px}
@@ -146,7 +161,7 @@
   <div class="content wrap">
     <div class="eyebrow">Bachelor of Design thesis · 2025</div>
     <h1>Revitalization of an Industrial Building into a Polyfunctional Cultural Center</h1>
-    <p>A former warehouse of the Kyiv distillery reimagined as a place to work, read, make music, play and meet, designed around what its future users actually need.</p>
+    <p>Building “Ye”, a 1980s warehouse of the Kyiv distillery, reimagined as a cultural center for 120 visitors: a place to work, read, make music, play and meet, designed around what its future users actually need.</p>
   </div>
 </header>
 
@@ -174,9 +189,10 @@
         <h2>Keeping the factory’s character, giving it a new public life</h2>
       </div>
       <div>
-        <p class="lead">The project transforms a warehouse building of the Kyiv distillery complex into a polyfunctional cultural center, preserving its industrial heritage while creating a contemporary space for the community.</p>
-        <p>The interior concept reinterprets the stepped and arched motifs of the complex’s main facade. They return as colour fields, column cladding, shelving and furniture, tying industrial authenticity to a contemporary design language.</p>
-        <p>The programme is based on a survey of the target audience, an analysis of Ukrainian and international revitalization projects and the building regulations. Zones are adaptable and modular, so the space can change as its users’ needs change.</p>
+        <p class="lead">In Ukraine, preserving and adapting industrial heritage matters more than ever. Many factory buildings are abandoned or demolished for commercial reasons and never become places for the community. This project shows another path.</p>
+        <p>The building is a warehouse from the 1980s, part of the second wave of construction at the former Kyiv distillery. The main building of the complex is already being turned into the Kudriavka art cluster, so a cultural center in building “Ye” continues that revitalization.</p>
+        <p>The interior concept reinterprets the stepped and arched forms of the main factory facade. They return in the walls, partitions, column cladding and furniture, tying industrial authenticity to a contemporary design language.</p>
+        <p>The work draws on an analysis of Ukrainian and international examples, from distilleries and tobacco factories to textile mills, mines and warehouses, and on Ukrainian law and building codes for public and cultural spaces.</p>
       </div>
     </div>
 
@@ -190,7 +206,49 @@
   </div>
 </section>
 
-<section id="visuals" style="padding-top:0">
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div><div class="big">55</div><p>respondents surveyed to decide which functions the center needs and where each one goes</p></div>
+      <div><div class="big">120</div><p>visitors at once, planned with circulation and safety norms for the shelter zone</p></div>
+      <div><div class="big">3</div><p>levels, including a new mezzanine built into the tall second floor</p></div>
+      <div><div class="big">1</div><p>doorway removed: the open grid of columns allowed flexible zoning with minimal demolition</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Planning</div><h2>Three levels, one open grid</h2></div>
+      <p>Each zone was placed by its priority for the audience, how often respondents mentioned it and what the building allows. Visitor and staff routes are planned separately.</p>
+    </div>
+    <div class="levels">
+      <div class="level"><div class="n">Level 1</div><h3>Open public space</h3><p>Reception and cloakroom, relaxation and conversation areas, a games zone with tables for video and board games, the café and shelter with modular transformer furniture, a children’s zone for creativity and play, and an audio art zone with instruments free to use.</p></div>
+      <div class="level"><div class="n">Level 2</div><h3>Creative and intellectual work</h3><p>A visual art zone with equipment, coworking for work and study, a media zone for creating digital content, a library and education block with reading places, and a quiet work room.</p></div>
+      <div class="level"><div class="n">Level 3</div><h3>Mezzanine</h3><p>An exhibition area for creative work, overlooking the floor below, and an administrative area for the center’s staff.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Interventions</div><h2>Small changes, big shift</h2></div>
+      <p>The building’s strengths were kept: the open plan, the freight lift, the service stairs and the zigzag ceiling.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Accessible entrance</h3><p>The old entrance did not meet inclusion requirements, so it was replaced with a ramp and easier stairs. Level 1 includes an accessible toilet.</p></div>
+      <div class="card"><h3>Café that becomes a shelter</h3><p>The centre of level 1 turns into a protected zone: partitions with sliding doors on rails close automatically during an alarm.</p></div>
+      <div class="card"><h3>New mezzanine</h3><p>The high ceiling of level 2 made room for a balcony level with a view down to the floor below. Spiral stairs link the levels inside each zone.</p></div>
+      <div class="card"><h3>Ceiling and light</h3><p>The zigzag ceiling relief was kept with a slatted ceiling and built-in linear lights that follow its geometry, plus pendant lights over work areas.</p></div>
+      <div class="card"><h3>Floors</h3><p>Poured epoxy terrazzo for high-traffic areas, wood-texture laminate in quieter spaces such as the reading places around columns, and tiles in the toilets.</p></div>
+      <div class="card"><h3>Walls</h3><p>Light walls with accents in Corten steel and steel on the moving partitions, herringbone tiles in the café and MDF, all referring back to the historic facade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visuals">
   <div class="wrap">
     <div class="sec-head">
       <div><div class="eyebrow">Visualisations</div><h2>Inside the center</h2></div>
@@ -218,11 +276,11 @@
     <div>
       <div class="eyebrow">Custom furniture</div>
       <h2>StepSet</h2>
-      <p>A furniture family designed for the center, built on the same stepped motif as the interior. Each piece is detailed in the album with drawings, dimensions and materials.</p>
+      <p>An original furniture collection designed for the center and inspired by the stepped forms of the main factory facade.</p>
       <ul>
-        <li>Bench <span>StepSet</span></li>
-        <li>Table <span>StepSet</span></li>
-        <li>Stool-bench <span>StepSet</span></li>
+        <li><div><strong>Modular table</strong><br><span>For individual or team work, with a built-in push-to-open partition, sockets and cable openings.</span></div></li>
+        <li><div><strong>Fixed bench</strong><br><span>For the relaxation zone, with strict geometry and built-in sockets.</span></div></li>
+        <li><div><strong>Transforming stool-bench</strong><br><span>Made for the café and shelter: separate seats day to day, a bench for five people during an alarm.</span></div></li>
       </ul>
     </div>
   </div>
