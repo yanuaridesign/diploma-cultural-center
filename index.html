@@ -61,11 +61,12 @@
   .tight{padding-top:0}
   .soft{background:var(--peach-light)}
   .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:start}
-  .intro h2{font-size:clamp(38px,4.4vw,60px);margin-top:16px}
+  .intro h2{font-size:clamp(34px,3.6vw,52px);margin-top:16px}
   .intro p + p{margin-top:16px}
   .intro .lead{font-size:23px;line-height:1;font-weight:400}
 
   .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--peach);margin-top:64px}
+  .card.plain{background:none} .card.plain .cb{margin-top:0}
   .zone{padding:22px 20px}
   .zone + .zone{border-left:2px solid var(--peach)}
   .zone .n{font-size:40px;font-weight:700;color:var(--orange);line-height:1}
@@ -111,11 +112,11 @@
   .card .cb{border-left:4px solid var(--orange);padding:16px 0 0 16px;margin-top:16px}
   .stack{display:grid;gap:18px}
 
-  .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(220px,26vw,340px);gap:14px}
-  .gallery button{border:0;padding:0;cursor:zoom-in;background:#eee;overflow:hidden}
-  .gallery button img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-  .gallery button:hover img{transform:scale(1.04)}
-  .gallery .w2{grid-column:span 2} .gallery .w3{grid-column:span 3} .gallery .w4{grid-column:span 4}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .gallery .col{display:flex;flex-direction:column;gap:14px}
+  .gallery button{border:0;padding:0;cursor:zoom-in;background:#eee;overflow:hidden;display:block;width:100%}
+  .gallery button img{width:100%;height:auto;transition:transform .6s}
+  .gallery button:hover img{transform:scale(1.03)}
 
   /* StepSet slider */
   .slider{position:relative}
@@ -172,8 +173,7 @@
     .zone + .zone{border-left:0}
     .stats{grid-template-columns:1fr 1fr}
     .cards{grid-template-columns:1fr}
-    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
-    .gallery .w2,.gallery .w3,.gallery .w4{grid-column:span 1}
+    .gallery{grid-template-columns:1fr}
     .sec-head{flex-direction:column;align-items:start}
     .slide figcaption{grid-template-columns:1fr;gap:6px}
     footer .wrap{grid-template-columns:1fr}
@@ -190,10 +190,9 @@
   <ul>
     <li><a href="#project">Project</a></li>
     <li><a href="#research">Research</a></li>
-    <li><a href="#planning">Planning</a></li>
     <li><a href="#visuals">Visuals</a></li>
+    <li><a href="#interventions">Interventions</a></li>
     <li><a href="#stepset">StepSet</a></li>
-    <li><a href="#presentation">Presentation</a></li>
     <li><a href="#album">Album</a></li>
   </ul>
 </nav>
@@ -203,7 +202,7 @@
   <div class="content wrap">
     <span class="tag">Bachelor of Design thesis · 2025</span>
     <h1>Revitalization of an Industrial<br> Building into a Polyfunctional<br> Cultural Center</h1>
-    <p>Building “Ye”, a 1980s warehouse of the Kyiv distillery, reimagined as a cultural center for 120 visitors: a place to work, read, make music, play and meet, designed around what its future users actually need.</p>
+    <p>An empty 1980s warehouse in the 1896 Kyiv distillery complex, reimagined as a cultural center for 120 visitors on three levels. Bachelor thesis, unbuilt.</p>
   </div>
 </header>
 
@@ -211,17 +210,8 @@
   <div class="facts">
     <div class="fact"><div class="k">Author</div><div class="v">Yana Buhaieva</div></div>
     <div class="fact"><div class="k">University</div><div class="v">State University “Kyiv Aviation Institute”</div></div>
-    <div class="fact"><div class="k">Grade</div><div class="v">98 / A</div></div>
+    <div class="fact"><div class="k">Grade</div><div class="v">98 / 100 (A)</div></div>
     <div class="fact"><div class="k">Supervisor</div><div class="v">Sr. Lecturer Hanna Novik</div></div>
-  </div>
-</div>
-
-<div class="band award" style="background:var(--orange)">
-  <svg class="skyline " viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 214 L0.0 214 L20.0 214 L20.0 189 L40.0 189 L40.0 189 L60.0 189 L80.0 214 L80 214 L80 232 L80.0 232 L95.0 232 L95.0 207 L110.0 207 L110.0 207 L125.0 207 L140.0 232 L140 232 L140 171 L140.0 171 L150.0 171 L150.0 146 L160.0 146 L160.0 121 L170.0 121 L170.0 121 L180.0 121 L190.0 146 L200.0 171 L200 171 L200 175 L200.0 175 L217.5 175 L217.5 150 L235.0 150 L235.0 150 L252.5 150 L270.0 175 L270 175 L270 172 L270.0 172 L285.0 172 L285.0 147 L300.0 147 L300.0 122 L315.0 122 L315.0 122 L330.0 122 L345.0 147 L360.0 172 L360 172 L360 234 L360.0 234 L377.5 234 L377.5 209 L395.0 209 L395.0 209 L412.5 209 L430.0 234 L430 234 L430 179 L430.0 179 L452.5 179 L452.5 154 L475.0 154 L475.0 154 L497.5 154 L520.0 179 L520 179 L520 214 L520.0 214 L537.5 214 L537.5 189 L555.0 189 L555.0 189 L572.5 189 L590.0 214 L590 214 L590 169 L590.0 169 L605.0 169 L605.0 144 L620.0 144 L620.0 144 L635.0 144 L650.0 169 L650 169 L650 217 L650.0 217 L661.6666666666666 217 L661.6666666666666 192 L673.3333333333334 192 L673.3333333333334 167 L685.0 167 L685.0 167 L696.6666666666666 167 L708.3333333333334 192 L720.0 217 L720 217 L720 203 L720.0 203 L737.5 203 L737.5 178 L755.0 178 L755.0 178 L772.5 178 L790.0 203 L790 203 L790 188 L790.0 188 L807.5 188 L807.5 163 L825.0 163 L825.0 163 L842.5 163 L860.0 188 L860 188 L860 234 L860.0 234 L880.0 234 L880.0 209 L900.0 209 L900.0 209 L920.0 209 L940.0 234 L940 234 L940 190 L940.0 190 L955.0 190 L955.0 165 L970.0 165 L970.0 165 L985.0 165 L1000.0 190 L1000 190 L1000 204 L1000.0 204 L1015.0 204 L1015.0 179 L1030.0 179 L1030.0 154 L1045.0 154 L1045.0 154 L1060.0 154 L1075.0 179 L1090.0 204 L1090 204 L1090 210 L1090.0 210 L1105.0 210 L1105.0 185 L1120.0 185 L1120.0 160 L1135.0 160 L1135.0 160 L1150.0 160 L1165.0 185 L1180.0 210 L1180 210 L1180 187 L1180.0 187 L1200.0 187 L1200.0 162 L1220.0 162 L1220.0 162 L1240.0 162 L1260.0 187 L1260 187 L1260 202 L1260.0 202 L1277.5 202 L1277.5 177 L1295.0 177 L1295.0 177 L1312.5 177 L1330.0 202 L1330 202 L1330 221 L1330.0 221 L1345.0 221 L1345.0 196 L1360.0 196 L1360.0 171 L1375.0 171 L1375.0 171 L1390.0 171 L1405.0 196 L1420.0 221 L1420 221 L1420 179 L1420.0 179 L1440.0 179 L1440.0 154 L1460.0 154 L1460.0 154 L1480.0 154 L1500.0 179 L1500 179 L1440 220 Z" fill="#efc496"/><path d="M0 220 L0 158 L0.0 158 L22.5 158 L22.5 133 L45.0 133 L45.0 133 L67.5 133 L90.0 158 L90 158 L90 168 L90.0 168 L101.66666666666667 168 L101.66666666666667 143 L113.33333333333333 143 L113.33333333333333 118 L125.0 118 L125.0 118 L136.66666666666666 118 L148.33333333333334 143 L160.0 168 L160 168 L160 155 L160.0 155 L175.0 155 L175.0 130 L190.0 130 L190.0 130 L205.0 130 L220.0 155 L220 155 L220 178 L220.0 178 L233.33333333333334 178 L233.33333333333334 153 L246.66666666666666 153 L246.66666666666666 128 L260.0 128 L260.0 128 L273.3333333333333 128 L286.6666666666667 153 L300.0 178 L300 178 L300 126 L300.0 126 L322.5 126 L322.5 101 L345.0 101 L345.0 101 L367.5 101 L390.0 126 L390 126 L390 123 L390.0 123 L403.3333333333333 123 L403.3333333333333 98 L416.6666666666667 98 L416.6666666666667 73 L430.0 73 L430.0 73 L443.3333333333333 73 L456.6666666666667 98 L470.0 123 L470 123 L470 172 L470.0 172 L480.0 172 L480.0 147 L490.0 147 L490.0 122 L500.0 122 L500.0 122 L510.0 122 L520.0 147 L530.0 172 L530 172 L530 159 L530.0 159 L543.3333333333334 159 L543.3333333333334 134 L556.6666666666666 134 L556.6666666666666 109 L570.0 109 L570.0 109 L583.3333333333334 109 L596.6666666666666 134 L610.0 159 L610 159 L610 160 L610.0 160 L620.0 160 L620.0 135 L630.0 135 L630.0 110 L640.0 110 L640.0 110 L650.0 110 L660.0 135 L670.0 160 L670 160 L670 178 L670.0 178 L687.5 178 L687.5 153 L705.0 153 L705.0 153 L722.5 153 L740.0 178 L740 178 L740 151 L740.0 151 L755.0 151 L755.0 126 L770.0 126 L770.0 126 L785.0 126 L800.0 151 L800 151 L800 165 L800.0 165 L817.5 165 L817.5 140 L835.0 140 L835.0 140 L852.5 140 L870.0 165 L870 165 L870 125 L870.0 125 L885.0 125 L885.0 100 L900.0 100 L900.0 75 L915.0 75 L915.0 75 L930.0 75 L945.0 100 L960.0 125 L960 125 L960 166 L960.0 166 L971.6666666666666 166 L971.6666666666666 141 L983.3333333333334 141 L983.3333333333334 116 L995.0 116 L995.0 116 L1006.6666666666666 116 L1018.3333333333334 141 L1030.0 166 L1030 166 L1030 170 L1030.0 170 L1050.0 170 L1050.0 145 L1070.0 145 L1070.0 145 L1090.0 145 L1110.0 170 L1110 170 L1110 160 L1110.0 160 L1123.3333333333333 160 L1123.3333333333333 135 L1136.6666666666667 135 L1136.6666666666667 110 L1150.0 110 L1150.0 110 L1163.3333333333333 110 L1176.6666666666667 135 L1190.0 160 L1190 160 L1190 134 L1190.0 134 L1212.5 134 L1212.5 109 L1235.0 109 L1235.0 109 L1257.5 109 L1280.0 134 L1280 134 L1280 134 L1280.0 134 L1295.0 134 L1295.0 109 L1310.0 109 L1310.0 109 L1325.0 109 L1340.0 134 L1340 134 L1340 116 L1340.0 116 L1357.5 116 L1357.5 91 L1375.0 91 L1375.0 91 L1392.5 91 L1410.0 116 L1410 116 L1410 148 L1410.0 148 L1432.5 148 L1432.5 123 L1455.0 123 L1455.0 123 L1477.5 123 L1500.0 148 L1500 148 L1440 220 Z" fill="#e9ad74"/><path d="M0 220 L0 89 L0.0 89 L20.0 89 L20.0 64 L40.0 64 L40.0 64 L60.0 64 L80.0 89 L80 89 L80 111 L80.0 111 L95.0 111 L95.0 86 L110.0 86 L110.0 61 L125.0 61 L125.0 61 L140.0 61 L155.0 86 L170.0 111 L170 111 L170 129 L170.0 129 L187.5 129 L187.5 104 L205.0 104 L205.0 104 L222.5 104 L240.0 129 L240 129 L240 122 L240.0 122 L255.0 122 L255.0 97 L270.0 97 L270.0 72 L285.0 72 L285.0 72 L300.0 72 L315.0 97 L330.0 122 L330 122 L330 132 L330.0 132 L352.5 132 L352.5 107 L375.0 107 L375.0 107 L397.5 107 L420.0 132 L420 132 L420 95 L420.0 95 L442.5 95 L442.5 70 L465.0 70 L465.0 70 L487.5 70 L510.0 95 L510 95 L510 127 L510.0 127 L525.0 127 L525.0 102 L540.0 102 L540.0 102 L555.0 102 L570.0 127 L570 127 L570 114 L570.0 114 L587.5 114 L587.5 89 L605.0 89 L605.0 89 L622.5 89 L640.0 114 L640 114 L640 71 L640.0 71 L655.0 71 L655.0 46 L670.0 46 L670.0 46 L685.0 46 L700.0 71 L700 71 L700 117 L700.0 117 L717.5 117 L717.5 92 L735.0 92 L735.0 92 L752.5 92 L770.0 117 L770 117 L770 97 L770.0 97 L785.0 97 L785.0 72 L800.0 72 L800.0 72 L815.0 72 L830.0 97 L830 97 L830 103 L830.0 103 L852.5 103 L852.5 78 L875.0 78 L875.0 78 L897.5 78 L920.0 103 L920 103 L920 131 L920.0 131 L933.3333333333334 131 L933.3333333333334 106 L946.6666666666666 106 L946.6666666666666 81 L960.0 81 L960.0 81 L973.3333333333334 81 L986.6666666666666 106 L1000.0 131 L1000 131 L1000 133 L1000.0 133 L1015.0 133 L1015.0 108 L1030.0 108 L1030.0 108 L1045.0 108 L1060.0 133 L1060 133 L1060 132 L1060.0 132 L1075.0 132 L1075.0 107 L1090.0 107 L1090.0 82 L1105.0 82 L1105.0 82 L1120.0 82 L1135.0 107 L1150.0 132 L1150 132 L1150 89 L1150.0 89 L1170.0 89 L1170.0 64 L1190.0 64 L1190.0 64 L1210.0 64 L1230.0 89 L1230 89 L1230 104 L1230.0 104 L1240.0 104 L1240.0 79 L1250.0 79 L1250.0 54 L1260.0 54 L1260.0 54 L1270.0 54 L1280.0 79 L1290.0 104 L1290 104 L1290 137 L1290.0 137 L1312.5 137 L1312.5 112 L1335.0 112 L1335.0 112 L1357.5 112 L1380.0 137 L1380 137 L1380 138 L1380.0 138 L1395.0 138 L1395.0 113 L1410.0 113 L1410.0 113 L1425.0 113 L1440.0 138 L1440 138 L1440 220 Z" fill="#e39c5f"/></svg>
-  <div class="wrap">
-    <div class="badge">1st</div>
-    <p><strong>Diploma of the 1st degree, Interior category</strong><br>XXX International Review-Competition of Diploma Projects, Lviv Polytechnic National University, Lviv 2025</p>
-    <button class="cert" data-full="extra/award-diploma.jpg"><img src="extra/award-diploma.jpg" alt="Diploma of the 1st degree awarded to Yana Buhaieva"></button>
   </div>
 </div>
 
@@ -229,34 +219,22 @@
   <div class="wrap">
     <div class="intro">
       <div>
-        <span class="tag">The project</span>
-        <h2>Keeping the factory’s character, giving it a new public life</h2>
+        <span class="tag">Project’s goal</span>
+        <h2>Create a cultural center with an interior shaped by the historic factory around it</h2>
       </div>
       <div>
-        <p class="lead">In Ukraine, preserving and adapting industrial heritage matters more than ever. Many factory buildings are abandoned or demolished for commercial reasons and never become places for the community. This project shows another path.</p>
-        <p>The building is a warehouse from the 1980s, part of the second wave of construction at the former Kyiv distillery. The main building of the complex is already being turned into the Kudriavka art cluster, so a cultural center in building “Ye” continues that revitalization.</p>
-        <p>The interior concept reinterprets the stepped and arched forms of the main factory facade. They return in the walls, partitions, column cladding and furniture, tying industrial authenticity to a contemporary design language.</p>
-        <p>The work draws on an analysis of Ukrainian and international examples, from distilleries and tobacco factories to textile mills, mines and warehouses, and on Ukrainian law and building codes for public and cultural spaces.</p>
+        <p class="lead">Kyiv has many abandoned industrial buildings, and many are falling apart. As cultural spaces, they could give people a place to spend time together, which matters even more now.</p>
+        <p>In central Kyiv, the 1896 distillery complex, designed by Volodymyr Bezsmertnyi, is becoming the Kudriavka art cluster. Warehouse “E”, added in the 1980s, stays empty and looks nothing like the historic buildings around it. I chose it for exactly that reason.</p>
+        <p>This project shows how interior can be used to close that gap. Stepped and arched forms from the main facade return in the walls, partitions, columns and StepSet furniture, so the 1980s building reads as part of the historic ensemble. Inside: café and shelter, coworking, library, music, art and children’s zones, an exhibition mezzanine.</p>
       </div>
     </div>
 
     <div class="zones">
-      <div class="zone"><div class="n">01</div><h3>Café and shelter</h3><p>A café on the ground floor that also works as a shelter.</p></div>
-      <div class="zone"><div class="n">02</div><h3>Relaxation zone</h3><p>Soft seating and reading corners along the windows.</p></div>
-      <div class="zone"><div class="n">03</div><h3>Audio art zone</h3><p>Instruments free to use, a record stand and a waiting area.</p></div>
-      <div class="zone"><div class="n">04</div><h3>Children’s zone</h3><p>An interactive wall and tables at different heights.</p></div>
-      <div class="zone"><div class="n">05</div><h3>Coworking</h3><p>Shared work tables, a library and a media zone on level 2.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap">
-    <div class="stats">
-      <div><div class="big">55</div><p>respondents surveyed to decide which functions the center needs and where each one goes</p></div>
-      <div><div class="big">120</div><p>visitors at once, planned with circulation and safety norms for the shelter zone</p></div>
-      <div><div class="big">3</div><p>levels, including a new mezzanine built into the tall second floor</p></div>
-      <div><div class="big">1</div><p>doorway removed: the open grid of columns allowed flexible zoning with minimal demolition</p></div>
+      <div class="zone"><div class="n">01</div><h3>Shelter café</h3><p>During an air raid alert, sliding partitions close automatically and turn the centre of level 1 into a shelter. Café stools join into 5-seat benches.</p></div>
+      <div class="zone"><div class="n">02</div><h3>Survey-based zones</h3><p>A survey set the programme: relaxation zones (40 votes), a café (37), an exhibition space (35), quiet work rooms (26).</p></div>
+      <div class="zone"><div class="n">03</div><h3>Accessibility</h3><p>A ramp and gentler stairs at the entrance, the freight lift reaching every level, an accessible toilet on level 1.</p></div>
+      <div class="zone"><div class="n">04</div><h3>From 2 floors to 3</h3><p>A mezzanine adds a third level without extending the building. Stairs redesigned to fit.</p></div>
+      <div class="zone"><div class="n">05</div><h3>Furniture design</h3><p>Three pieces based on the factory’s stepped forms: a modular table, a bench with sockets and a transforming stool-bench.</p></div>
     </div>
   </div>
 </section>
@@ -264,19 +242,10 @@
 <section class="soft" id="research">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="tag">Research</span><h2>What 55 people asked for</h2></div>
-      <p>A survey of 55 respondents of different ages and backgrounds shaped which zones the center includes and where they sit. Numbers show how many people chose each option.</p>
+      <div><span class="tag">Research</span><h2>What people asked for</h2></div>
+      <p>The functional zoning is based on the answers of 55 respondents of different ages and backgrounds.</p>
     </div>
     <div class="charts">
-      <div><h3>Activities they want in a cultural space</h3><div class="bar"><span class="lbl">Visiting an exhibition space</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">35</span></div>
-<div class="bar"><span class="lbl">Art activities, such as drawing</span><span class="trk"><span class="fill" style="width:83%"></span></span><span class="val">29</span></div>
-<div class="bar"><span class="lbl">Film screenings and lectures</span><span class="trk"><span class="fill" style="width:77%"></span></span><span class="val">27</span></div>
-<div class="bar"><span class="lbl">Working or studying in a calm atmosphere</span><span class="trk"><span class="fill" style="width:69%"></span></span><span class="val">24</span></div>
-<div class="bar"><span class="lbl">Board and video games</span><span class="trk"><span class="fill" style="width:66%"></span></span><span class="val">23</span></div>
-<div class="bar"><span class="lbl">Reading books and materials</span><span class="trk"><span class="fill" style="width:60%"></span></span><span class="val">21</span></div>
-<div class="bar"><span class="lbl">Photo and video shooting</span><span class="trk"><span class="fill" style="width:57%"></span></span><span class="val">20</span></div>
-<div class="bar"><span class="lbl">Working with textiles</span><span class="trk"><span class="fill" style="width:23%"></span></span><span class="val">8</span></div>
-<div class="bar"><span class="lbl">Creating audio content</span><span class="trk"><span class="fill" style="width:23%"></span></span><span class="val">8</span></div></div>
       <div><h3>What matters most in the space and services</h3><div class="bar"><span class="lbl">A modern, stylish interior</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">40</span></div>
 <div class="bar"><span class="lbl">Rest and relaxation zones</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">40</span></div>
 <div class="bar"><span class="lbl">A place to eat and order coffee</span><span class="trk"><span class="fill" style="width:92%"></span></span><span class="val">37</span></div>
@@ -289,6 +258,15 @@
 <div class="bar"><span class="lbl">Access to equipment (PCs, TVs)</span><span class="trk"><span class="fill" style="width:40%"></span></span><span class="val">16</span></div>
 <div class="bar"><span class="lbl">Accessibility for people with limited mobility</span><span class="trk"><span class="fill" style="width:38%"></span></span><span class="val">15</span></div>
 <div class="bar"><span class="lbl">Children’s zones</span><span class="trk"><span class="fill" style="width:35%"></span></span><span class="val">14</span></div></div>
+      <div><h3>Activities they want in a cultural space</h3><div class="bar"><span class="lbl">Visiting an exhibition space</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="val">35</span></div>
+<div class="bar"><span class="lbl">Art activities, such as drawing</span><span class="trk"><span class="fill" style="width:83%"></span></span><span class="val">29</span></div>
+<div class="bar"><span class="lbl">Film screenings and lectures</span><span class="trk"><span class="fill" style="width:77%"></span></span><span class="val">27</span></div>
+<div class="bar"><span class="lbl">Working or studying in a calm atmosphere</span><span class="trk"><span class="fill" style="width:69%"></span></span><span class="val">24</span></div>
+<div class="bar"><span class="lbl">Board and video games</span><span class="trk"><span class="fill" style="width:66%"></span></span><span class="val">23</span></div>
+<div class="bar"><span class="lbl">Reading books and materials</span><span class="trk"><span class="fill" style="width:60%"></span></span><span class="val">21</span></div>
+<div class="bar"><span class="lbl">Photo and video shooting</span><span class="trk"><span class="fill" style="width:57%"></span></span><span class="val">20</span></div>
+<div class="bar"><span class="lbl">Working with textiles</span><span class="trk"><span class="fill" style="width:23%"></span></span><span class="val">8</span></div>
+<div class="bar"><span class="lbl">Creating audio content</span><span class="trk"><span class="fill" style="width:23%"></span></span><span class="val">8</span></div></div>
     </div>
     <p class="analogues"><strong>Reference projects studied:</strong> Jam Factory Art Center (Lviv), Tabakalera (San Sebastián), La Friche la Belle de Mai (Marseille), Färgfabriken (Stockholm), Pakhuis de Zwijger (Amsterdam), Zollverein (Essen), Fabryka Sztuki (Łódź).</p>
   </div>
@@ -298,7 +276,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div><span class="tag">Starting point</span><h2>From abandoned warehouse to concept</h2></div>
-      <p>The building today, and the design concept built from the stepped and arched brick details of the main factory facade.</p>
+      <p>The warehouse as found, and the concept drawn from the main factory facade.</p>
     </div>
     <div class="pair">
       <div><button data-full="extra/before.jpg"><img loading="lazy" src="extra/before.jpg" alt="Photos of the warehouse in its current abandoned state"></button><div class="cap"><strong>The building today</strong><span>Photo survey</span></div></div>
@@ -307,52 +285,30 @@
   </div>
 </section>
 
-<section class="soft" id="planning">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="tag">Planning</span><h2>Three levels, one open grid</h2></div>
-      <p>Each zone was placed by its priority for the audience, how often respondents mentioned it and what the building allows. Visitor and staff routes are planned separately.</p>
-    </div>
-    <div class="figure"><button data-full="slides/slide-17.jpg"><img loading="lazy" src="slides/slide-17.jpg" alt="Functional zoning schemes for all three levels"></button></div>
-    <div class="levels">
-      <div class="level"><div class="n">Level 1</div><h3>Open public space</h3><p>Reception and cloakroom, relaxation and conversation areas, a games zone with tables for video and board games, the café and shelter with modular transformer furniture, a children’s zone for creativity and play, and an audio art zone with instruments free to use.</p></div>
-      <div class="level"><div class="n">Level 2</div><h3>Creative and intellectual work</h3><p>A visual art zone with equipment, coworking for work and study, a media zone for creating digital content, a library and education block with reading places, and a quiet work room.</p></div>
-      <div class="level"><div class="n">Level 3 · Mezzanine</div><h3>Exhibition and staff</h3><p>An exhibition area for creative work, overlooking the floor below, and an administrative area for the center’s staff.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="interventions">
-  <div class="wrap">
-    <span class="tag">Interventions</span>
-    <div class="cards">
-        <div class="card"><button data-full="mini/entrance.jpg"><img loading="lazy" src="mini/entrance.jpg" alt="Plan of the new entrance with ramp and stairs"></button><div class="cb"><h3>Accessible entrance</h3><p>The old entrance did not meet inclusion requirements, so it was replaced with a ramp and easier stairs. Level 1 includes an accessible toilet.</p></div></div>
-        <div class="card"><button data-full="mini/shelter.jpg"><img loading="lazy" src="mini/shelter.jpg" alt="Café with partitions closed in shelter mode"></button><div class="cb"><h3>Café that becomes a shelter</h3><p>The centre of level 1 turns into a protected zone: partitions with sliding doors on rails close automatically during an alarm.</p></div></div>
-        <div class="card"><button data-full="mini/mezzanine.jpg"><img loading="lazy" src="mini/mezzanine.jpg" alt="Exhibition area on the mezzanine"></button><div class="cb"><h3>New mezzanine</h3><p>The high ceiling of level 2 made room for a balcony level with a view down to the floor below. Spiral stairs link the levels inside each zone.</p></div></div>
-        <div class="card"><button data-full="mini/ceiling.jpg"><img loading="lazy" src="mini/ceiling.jpg" alt="Slatted ceiling with linear lights"></button><div class="cb"><h3>Ceiling and light</h3><p>The zigzag ceiling relief was kept with a slatted ceiling and built-in linear lights that follow its geometry, plus pendant lights over work areas.</p></div></div>
-        <div class="card"><button data-full="mini/floors.jpg"><img loading="lazy" src="mini/floors.jpg" alt="Reading place around a column"></button><div class="cb"><h3>Floors</h3><p>Poured epoxy terrazzo in high-traffic areas, wood-texture laminate in quieter spaces such as the reading places around columns, tiles in the toilets.</p></div></div>
-        <div class="card"><button data-full="mini/walls.jpg"><img loading="lazy" src="mini/walls.jpg" alt="Café wall with herringbone tiles and arches"></button><div class="cb"><h3>Walls</h3><p>Light walls with accents in Corten steel and steel on the moving partitions, herringbone tiles in the café and MDF, all referring back to the historic facade.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="visuals" class="tight">
+<section id="visuals">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="tag">Visualisations</span><h2>Inside the center</h2></div>
-      <p>3D visualisations of the main zones. Click any image to view it full size.</p>
+      <p>Archicad 27 · 3ds Max · Twinmotion</p>
     </div>
     <div class="gallery">
-<button class="w4" data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" alt="Café and shelter zone"></button>
-<button class="w2" data-full="renders/render-03.jpg"><img loading="lazy" src="renders/render-03-sm.jpg" alt="Café seating against the stepped wall"></button>
-<button class="w3" data-full="renders/render-04.jpg"><img loading="lazy" src="renders/render-04-sm.jpg" alt="Relaxation zone by the windows"></button>
-<button class="w3" data-full="renders/render-05.jpg"><img loading="lazy" src="renders/render-05-sm.jpg" alt="Audio art zone with drum kit and guitars"></button>
-<button class="w3" data-full="renders/render-06.jpg"><img loading="lazy" src="renders/render-06-sm.jpg" alt="Children’s zone with play house"></button>
-<button class="w3" data-full="renders/render-07.jpg"><img loading="lazy" src="renders/render-07-sm.jpg" alt="Coworking tables and media studio"></button>
-<button class="w3" data-full="renders/render-08.jpg"><img loading="lazy" src="renders/render-08-sm.jpg" alt="Coworking with library shelves"></button>
-<button class="w3" data-full="renders/render-10.jpg"><img loading="lazy" src="renders/render-10-sm.jpg" alt="Coworking hall overview"></button>
-<button class="w4" data-full="renders/render-11.jpg"><img loading="lazy" src="renders/render-11-sm.jpg" alt="Atrium seen from the mezzanine"></button>
-<button class="w2" data-full="renders/render-12.jpg"><img loading="lazy" src="renders/render-12-sm.jpg" alt="Furniture detail"></button>
+<div class="col"><button data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" width="1400" height="1120" alt="Café and shelter zone"></button><button data-full="renders/render-06.jpg"><img loading="lazy" src="renders/render-06-sm.jpg" width="1344" height="1400" alt="Children’s zone with play house"></button><button data-full="renders/render-10.jpg"><img loading="lazy" src="renders/render-10-sm.jpg" width="1400" height="1400" alt="Coworking hall overview"></button><button data-full="renders/render-13.jpg"><img loading="lazy" src="renders/render-13-sm.jpg" width="1273" height="1400" alt="Coworking tables under the slatted ceiling with linear lights"></button></div>
+<div class="col"><button data-full="renders/render-03.jpg"><img loading="lazy" src="renders/render-03-sm.jpg" width="1176" height="1400" alt="Café seating against the stepped wall"></button><button data-full="renders/render-07.jpg"><img loading="lazy" src="renders/render-07-sm.jpg" width="1400" height="1232" alt="Coworking tables and media studio"></button><button data-full="renders/render-11.jpg"><img loading="lazy" src="renders/render-11-sm.jpg" width="1283" height="1400" alt="Atrium seen from the mezzanine"></button><button data-full="renders/render-14.jpg"><img loading="lazy" src="renders/render-14-sm.jpg" width="1400" height="1232" alt="Library and coworking with the spiral stairs to the mezzanine"></button></div>
+<div class="col"><button data-full="renders/render-04.jpg"><img loading="lazy" src="renders/render-04-sm.jpg" width="1400" height="1077" alt="Relaxation zone by the windows"></button><button data-full="renders/render-05.jpg"><img loading="lazy" src="renders/render-05-sm.jpg" width="1400" height="1283" alt="Audio art zone with drum kit and guitars"></button><button data-full="renders/render-08.jpg"><img loading="lazy" src="renders/render-08-sm.jpg" width="1283" height="1400" alt="Coworking with library shelves"></button><button data-full="renders/render-12.jpg"><img loading="lazy" src="renders/render-12-sm.jpg" width="1400" height="1400" alt="Furniture detail"></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="interventions" class="tight">
+  <div class="wrap">
+    <span class="tag">Interventions</span>
+    <div class="cards">
+        <div class="card plain"><div class="cb"><h3>Accessible entrance</h3><p>A ramp and gentler stairs replace the old entrance. The freight lift and service stairs stay for step-free access. Accessible toilet on level 1.</p></div></div>
+        <div class="card plain"><div class="cb"><h3>Café that becomes a shelter</h3><p>Sliding partitions on rails close automatically and turn the centre of level 1 into a shelter. The space is planned for 120 visitors.</p></div></div>
+        <div class="card plain"><div class="cb"><h3>New mezzanine</h3><p>Only one doorway was removed, on level 2. Its tall ceiling holds a new mezzanine overlooking the floor below, linked by spiral stairs.</p></div></div>
+        <div class="card plain"><div class="cb"><h3>Ceiling and light</h3><p>The zigzag ceiling stays: slatted panels with built-in linear lights follow it. Pendants over work tables.</p></div></div>
+        <div class="card plain"><div class="cb"><h3>Floors</h3><p>Wear-resistant, non-slip epoxy terrazzo in busy areas, wood-look laminate around columns in the level 2 reading spots, tiles in toilets.</p></div></div>
+        <div class="card plain"><div class="cb"><h3>Walls</h3><p>Light walls, Corten steel and steel on the sliding partitions, herringbone tiles in the café, MDF. Materials also mark the zones.</p></div></div>
     </div>
   </div>
 </section>
@@ -360,27 +316,17 @@
 <section class="soft" id="stepset">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="tag">Custom furniture</span><h2>StepSet collection</h2><p style="margin-top:14px;color:var(--muted);max-width:620px">An original furniture collection designed for the center and inspired by the stepped forms of the main factory facade.</p></div>
+      <div><span class="tag">Custom furniture</span><h2>StepSet collection</h2><p style="margin-top:14px;color:var(--muted);max-width:620px">I designed three pieces for the center: a modular table, a fixed bench and a stool-bench that becomes a 5-seat bench in shelter mode.</p></div>
       <div class="ctrl"><button id="ssPrev" aria-label="Previous">‹</button><button id="ssNext" aria-label="Next">›</button><div class="dots" id="ssDots"><i class="on"></i><i></i><i></i></div></div>
     </div>
     <div class="slider"><div class="track" id="ssTrack">
 <figure class="slide active"><button data-full="slides/slide-24.jpg"><img loading="lazy" src="slides/slide-24.jpg" alt="StepSet Modular table drawings and visualisations"></button>
-      <figcaption><span class="num">01 / 03</span><strong>Modular table</strong><span>For individual or team work, with a built-in push-to-open partition, sockets and cable openings, so it suits both study and work.</span></figcaption></figure>
+      <figcaption><span class="num">01 / 03</span><strong>Modular table</strong><span>Push-to-open partition, sockets and cable openings. Works for one person or a team.</span></figcaption></figure>
 <figure class="slide"><button data-full="slides/slide-25.jpg"><img loading="lazy" src="slides/slide-25.jpg" alt="StepSet Fixed bench drawings and visualisations"></button>
       <figcaption><span class="num">02 / 03</span><strong>Fixed bench</strong><span>Placed in the relaxation zone, with strict geometry and built-in sockets.</span></figcaption></figure>
 <figure class="slide"><button data-full="slides/slide-26.jpg"><img loading="lazy" src="slides/slide-26.jpg" alt="StepSet Transforming stool-bench drawings and visualisations"></button>
       <figcaption><span class="num">03 / 03</span><strong>Transforming stool-bench</strong><span>Made for the café and shelter: separate seats day to day, a bench for five people during an air raid alert.</span></figcaption></figure>
     </div></div>
-  </div>
-</section>
-
-<section id="presentation">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="tag">Defence presentation</span><h2>The presentation, slide by slide</h2></div>
-      <p>The slides shown at the thesis defence, from the relevance of the topic to the final board.</p>
-    </div>
-    <div class="album" id="deckGrid"></div>
   </div>
 </section>
 
@@ -393,7 +339,7 @@
         <a class="btn ghost" href="https://er.nau.edu.ua/handle/NAU/67526" target="_blank" rel="noopener">Read the paper</a>
       </div>
     </div>
-    <p style="color:var(--muted);max-width:760px;margin:-16px 0 36px">Site plan, floor plans and functional zoning for three levels, furnishing plans, finishes, lighting, wall elevations, furniture specifications and custom furniture drawings.</p>
+    <p style="color:var(--muted);max-width:760px;margin:-16px 0 36px">Site plan, zoning and furnishing plans for three levels, finishes, lighting, wall elevations, furniture specs and StepSet drawings.</p>
     <div class="album" id="albumGrid"></div>
   </div>
 </section>
@@ -437,7 +383,6 @@
     }
   }
   fill('albumGrid', 31, k => `album/page-${k}.jpg`, k => `album/thumbs/page-${k}.jpg`, 'Sheet');
-  fill('deckGrid', 38, k => `slides/slide-${k}.jpg`, k => `slides/thumbs/slide-${k}.jpg`, 'Slide', [5, 6]);
 
   // StepSet slider
   const slides = [...document.querySelectorAll('#ssTrack .slide')];
