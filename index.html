@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revitalization of an Industrial Building into a Polyfunctional Cultural Center · Yana Buhaieva</title>
+<meta name="description" content="Bachelor of Design thesis by Yana Buhaieva, State University Kyiv Aviation Institute, 2025. 1st place, Interior category, XXX International Diploma Projects Competition.">
+<meta property="og:title" content="Revitalization of an Industrial Building into a Polyfunctional Cultural Center">
+<meta property="og:description" content="Bachelor of Design thesis by Yana Buhaieva, 2025. 1st place, Interior category, XXX International Diploma Projects Competition.">
+<meta property="og:image" content="renders/render-01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22160f; --muted:#6f5d52; --paper:#f7f2ec; --line:#e4d8cc;
+    --accent:#c4561a; --accent-soft:#efc69c; --dark:#2b1a11;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;color:#fff;transition:background .3s,color .3s}
+  nav.solid{background:rgba(247,242,236,.94);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .name{font-weight:600;font-size:15px}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+  nav a{text-decoration:none;opacity:.85}
+  nav a:hover{opacity:1}
+
+  /* hero */
+  .hero{position:relative;height:100vh;min-height:620px;color:#fff;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,7,.45) 0%,rgba(20,12,7,.05) 35%,rgba(20,12,7,.75) 100%)}
+  .hero .content{position:absolute;left:0;right:0;bottom:64px;z-index:2}
+  .hero .eyebrow{color:var(--accent-soft)}
+  .hero h1{font-size:clamp(44px,7vw,96px);max-width:14ch;margin:14px 0 18px}
+  .hero p{max-width:560px;font-size:18px;opacity:.92}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .fact{padding:30px 24px 30px 0}
+  .fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
+  .fact .k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+  .fact .v{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.15}
+  .award{background:var(--dark);color:#fff}
+  .award .wrap{display:flex;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
+  .award .badge{font-family:"Instrument Serif",serif;font-size:64px;line-height:1;color:var(--accent-soft)}
+  .award p{font-size:17px;max-width:760px}
+
+  section{padding:110px 0}
+  .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:start}
+  .intro h2{font-size:clamp(38px,4.5vw,60px);margin-top:12px}
+  .intro p + p{margin-top:16px}
+  .intro .lead{font-size:21px;line-height:1.5}
+
+  .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+  .zone{background:var(--paper);padding:22px 20px}
+  .zone .n{font-family:"Instrument Serif",serif;font-size:34px;color:var(--accent)}
+  .zone h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin:6px 0 6px;letter-spacing:0}
+  .zone p{font-size:14px;color:var(--muted);line-height:1.5}
+
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(36px,4vw,56px);margin-top:10px}
+  .sec-head p{max-width:420px;color:var(--muted)}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(220px,26vw,340px);gap:14px}
+  .gallery button{border:0;padding:0;cursor:zoom-in;background:#ddd;overflow:hidden}
+  .gallery button img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gallery button:hover img{transform:scale(1.04)}
+  .gallery .w3{grid-column:span 3}
+  .gallery .w2{grid-column:span 2}
+  .gallery .w4{grid-column:span 4}
+
+  .dark{background:var(--dark);color:#f3e9df}
+  .dark .sec-head p{color:#c9b6a6}
+  .boards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .board button{border:0;padding:0;cursor:zoom-in;background:none;width:100%}
+  .board .cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px}
+  .board .cap span{color:#c9b6a6}
+
+  .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .album button{border:1px solid var(--line);background:#fff;padding:0;cursor:zoom-in;text-align:left}
+  .album button span{display:block;font-size:12px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
+  .btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+
+  .furniture{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .furniture h2{font-size:clamp(36px,4vw,56px);margin:10px 0 18px}
+  .furniture ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+  .furniture li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+  .furniture li span{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:56px 0 70px;font-size:15px;color:var(--muted)}
+  footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer strong{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(15,9,5,.95);z-index:50;display:none;align-items:center;justify-content:center}
+  .lb.open{display:flex}
+  .lb img{max-width:94vw;max-height:88vh;object-fit:contain}
+  .lb .x,.lb .prev,.lb .next{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:14px 20px;opacity:.8}
+  .lb .x{top:10px;right:14px}
+  .lb .prev{left:8px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:8px;top:50%;transform:translateY(-50%)}
+  .lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cbb;font-size:14px}
+
+  @media (max-width:900px){
+    nav ul{display:none}
+    .facts{grid-template-columns:1fr 1fr}
+    .fact:nth-child(3){padding-left:0;border-left:0}
+    .intro,.furniture,.boards{grid-template-columns:1fr;gap:36px}
+    .zones{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery .w3,.gallery .w2,.gallery .w4{grid-column:span 1}
+    .gallery{grid-auto-rows:180px}
+    .sec-head{flex-direction:column;align-items:start}
+    footer .wrap{grid-template-columns:1fr}
+    section{padding:76px 0}
+    .award .wrap{flex-direction:column;align-items:start;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="name">Yana Buhaieva</div>
+  <ul>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#visuals">Visuals</a></li>
+    <li><a href="#boards">Boards</a></li>
+    <li><a href="#album">Album</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <img src="renders/render-01.jpg" alt="Coworking atrium of the cultural center with stepped column cladding and bookshelves">
+  <div class="content wrap">
+    <div class="eyebrow">Bachelor of Design thesis · 2025</div>
+    <h1>Revitalization of an Industrial Building into a Polyfunctional Cultural Center</h1>
+    <p>A former warehouse of the Kyiv distillery reimagined as a place to work, read, make music, play and meet, designed around what its future users actually need.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><div class="k">Author</div><div class="v">Yana Buhaieva</div></div>
+    <div class="fact"><div class="k">University</div><div class="v">State University “Kyiv Aviation Institute”</div></div>
+    <div class="fact"><div class="k">Grade</div><div class="v">98 / A</div></div>
+    <div class="fact"><div class="k">Supervisor</div><div class="v">Sr. Lecturer Hanna Novik</div></div>
+  </div>
+</div>
+
+<div class="award">
+  <div class="wrap">
+    <div class="badge">1st</div>
+    <p><strong>1st place, Interior category</strong> at the XXX International Diploma Projects Competition, October 2025.</p>
+  </div>
+</div>
+
+<section id="project">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">The project</div>
+        <h2>Keeping the factory’s character, giving it a new public life</h2>
+      </div>
+      <div>
+        <p class="lead">The project transforms a warehouse building of the Kyiv distillery complex into a polyfunctional cultural center, preserving its industrial heritage while creating a contemporary space for the community.</p>
+        <p>The interior concept reinterprets the stepped and arched motifs of the complex’s main facade. They return as colour fields, column cladding, shelving and furniture, tying industrial authenticity to a contemporary design language.</p>
+        <p>The programme is based on a survey of the target audience, an analysis of Ukrainian and international revitalization projects and the building regulations. Zones are adaptable and modular, so the space can change as its users’ needs change.</p>
+      </div>
+    </div>
+
+    <div class="zones">
+      <div class="zone"><div class="n">01</div><h3>Café and shelter</h3><p>A café on the ground floor that also works as a shelter.</p></div>
+      <div class="zone"><div class="n">02</div><h3>Relaxation zone</h3><p>Soft seating and reading corners along the windows.</p></div>
+      <div class="zone"><div class="n">03</div><h3>Audio art zone</h3><p>A space for music, rehearsals and listening.</p></div>
+      <div class="zone"><div class="n">04</div><h3>Children’s zone</h3><p>House-shaped niches for play and learning.</p></div>
+      <div class="zone"><div class="n">05</div><h3>Coworking</h3><p>A double-height atrium with shared work tables and a library.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visuals" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Visualisations</div><h2>Inside the center</h2></div>
+      <p>3D visualisations of the main zones. Click any image to view it full size.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <button class="w4" data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" alt="Café and shelter zone"></button>
+      <button class="w2" data-full="renders/render-03.jpg"><img loading="lazy" src="renders/render-03-sm.jpg" alt="Café seating against the stepped wall"></button>
+      <button class="w3" data-full="renders/render-04.jpg"><img loading="lazy" src="renders/render-04-sm.jpg" alt="Relaxation zone by the windows"></button>
+      <button class="w3" data-full="renders/render-05.jpg"><img loading="lazy" src="renders/render-05-sm.jpg" alt="Audio art zone with drum kit and guitars"></button>
+      <button class="w3" data-full="renders/render-06.jpg"><img loading="lazy" src="renders/render-06-sm.jpg" alt="Children’s zone with play house"></button>
+      <button class="w3" data-full="renders/render-07.jpg"><img loading="lazy" src="renders/render-07-sm.jpg" alt="Coworking tables and studio"></button>
+      <button class="w2" data-full="renders/render-08.jpg"><img loading="lazy" src="renders/render-08-sm.jpg" alt="Coworking with library shelves"></button>
+      <button class="w2" data-full="renders/render-09.jpg"><img loading="lazy" src="renders/render-09-sm.jpg" alt="Atrium with mezzanine"></button>
+      <button class="w2" data-full="renders/render-10.jpg"><img loading="lazy" src="renders/render-10-sm.jpg" alt="Coworking hall overview"></button>
+      <button class="w4" data-full="renders/render-11.jpg"><img loading="lazy" src="renders/render-11-sm.jpg" alt="Atrium seen from the mezzanine"></button>
+      <button class="w2" data-full="renders/render-12.jpg"><img loading="lazy" src="renders/render-12-sm.jpg" alt="StepSet furniture detail"></button>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap furniture">
+    <img src="album/page-31.jpg" alt="StepSet stool-bench drawings" loading="lazy" style="border:1px solid var(--line);background:#fff">
+    <div>
+      <div class="eyebrow">Custom furniture</div>
+      <h2>StepSet</h2>
+      <p>A furniture family designed for the center, built on the same stepped motif as the interior. Each piece is detailed in the album with drawings, dimensions and materials.</p>
+      <ul>
+        <li>Bench <span>StepSet</span></li>
+        <li>Table <span>StepSet</span></li>
+        <li>Stool-bench <span>StepSet</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="boards" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Presentation boards</div><h2>A0 board and competition board</h2></div>
+      <p>The defence board and the version submitted to the International Diploma Projects Competition.</p>
+    </div>
+    <div class="boards">
+      <div class="board">
+        <button data-full="boards/board-a0.jpg"><img loading="lazy" src="boards/board-a0-sm.jpg" alt="A0 presentation board"></button>
+        <div class="cap">A0 defence board <span>2025</span></div>
+      </div>
+      <div class="board">
+        <button data-full="boards/board-competition.jpg"><img loading="lazy" src="boards/board-competition-sm.jpg" alt="Competition board"></button>
+        <div class="cap">Competition board <span>1st place, Oct 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="album">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Drawings album</div><h2>The full album, 31 sheets</h2></div>
+      <div class="btns">
+        <a class="btn" href="Buhaieva_Yana_Bachelor_Thesis_Album.pdf" download>Download album (PDF)</a>
+        <a class="btn ghost" href="https://er.nau.edu.ua/handle/NAU/67526" target="_blank" rel="noopener">Read the paper</a>
+      </div>
+    </div>
+    <p style="color:var(--muted);max-width:720px;margin:-16px 0 36px">Site plan, floor plans and functional zoning for three levels, furnishing plans, finishes, lighting, wall elevations, furniture specifications and custom furniture drawings.</p>
+    <div class="album" id="albumGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Yana Buhaieva</strong>Bachelor of Design with Honours, State University “Kyiv Aviation Institute”, Faculty of Architecture, Construction and Design, 2025.</div>
+    <div><strong>Published paper</strong><a href="https://er.nau.edu.ua/handle/NAU/67526" target="_blank" rel="noopener">Revitalization of an industrial building into a multifunctional cultural center: user needs analysis</a> (2025)</div>
+    <div><strong>Award</strong>1st place, Interior category, XXX International Diploma Projects Competition (2025)</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Next">›</button>
+  <div class="count"></div>
+</div>
+
+<script>
+  // album grid
+  const grid = document.getElementById('albumGrid');
+  for (let i = 1; i <= 31; i++) {
+    const n = String(i).padStart(2, '0');
+    const b = document.createElement('button');
+    b.dataset.full = `album/page-${n}.jpg`;
+    b.innerHTML = `<img loading="lazy" src="album/thumbs/page-${n}.jpg" alt="Album sheet ${i}"><span>Sheet ${i}</span>`;
+    grid.appendChild(b);
+  }
+
+  // lightbox, grouped by section
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cnt = lb.querySelector('.count');
+  let group = [], idx = 0;
+  function show() { lbImg.src = group[idx].dataset.full; cnt.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : ''; }
+  document.querySelectorAll('[data-full]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const parent = btn.closest('.gallery, .album, .boards');
+      group = [...parent.querySelectorAll('[data-full]')];
+      idx = group.indexOf(btn); show(); lb.classList.add('open');
+    });
+  });
+  const close = () => { lb.classList.remove('open'); lbImg.src = ''; };
+  const step = d => { idx = (idx + d + group.length) % group.length; show(); };
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.prev').onclick = e => { e.stopPropagation(); step(-1); };
+  lb.querySelector('.next').onclick = e => { e.stopPropagation(); step(1); };
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', window.scrollY > window.innerHeight * 0.8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
