@@ -10,123 +10,144 @@
 <meta property="og:image" content="renders/render-01.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#22160f; --muted:#6f5d52; --paper:#f7f2ec; --line:#e4d8cc;
-    --accent:#c4561a; --accent-soft:#efc69c; --dark:#2b1a11;
+    --ink:#1c1c1c; --muted:#5f5a55; --paper:#ffffff; --line:#ecdccb;
+    --peach:#e9b27c; --peach-light:#f6e3cf; --orange:#e09659; --deep:#c4692c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  body{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:300;color:var(--ink);background:var(--paper);line-height:1.55;font-size:18px}
   img{display:block;max-width:100%}
   a{color:inherit}
+  strong{font-weight:600}
   .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-  h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
-  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+  .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.08em;padding:4px 12px}
 
-  /* nav */
-  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;color:#fff;transition:background .3s,color .3s}
-  nav.solid{background:rgba(247,242,236,.94);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .name{font-weight:600;font-size:15px}
-  nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;color:#fff;transition:background .3s,color .3s}
+  nav.solid{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+  nav .name{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:15px;text-transform:uppercase;letter-spacing:.05em;font-weight:400}
   nav a{text-decoration:none;opacity:.85}
   nav a:hover{opacity:1}
 
-  /* hero */
   .hero{position:relative;height:100vh;min-height:620px;color:#fff;overflow:hidden}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,7,.45) 0%,rgba(20,12,7,.05) 35%,rgba(20,12,7,.75) 100%)}
+  .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,7,.45) 0%,rgba(20,12,7,.05) 35%,rgba(20,12,7,.78) 100%)}
   .hero .content{position:absolute;left:0;right:0;bottom:64px;z-index:2}
-  .hero .eyebrow{color:var(--accent-soft)}
-  .hero h1{font-size:clamp(44px,7vw,96px);max-width:14ch;margin:14px 0 18px}
-  .hero p{max-width:560px;font-size:18px;opacity:.92}
+  .hero h1{font-size:clamp(32px,4.4vw,66px);margin:16px 0 18px}
+  @media (max-width:700px){.hero h1 br{display:none}}
+  .hero p{max-width:620px;font-size:20px;font-weight:300}
 
-  /* facts */
   .facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-  .fact{padding:30px 24px 30px 0}
+  .fact{padding:28px 24px 28px 0}
   .fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
-  .fact .k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
-  .fact .v{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.15}
-  .award{background:var(--dark);color:#fff}
-  .award .wrap{display:flex;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
-  .award .badge{font-family:"Instrument Serif",serif;font-size:64px;line-height:1;color:var(--accent-soft)}
-  .award p{font-size:17px;max-width:760px}
+  .fact .k{font-size:14px;color:var(--deep);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:4px}
+  .fact .v{font-size:24px;font-weight:400;line-height:1.2}
+
+  .band{position:relative;background:var(--peach-light);overflow:hidden}
+  .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0}
+  .band .wrap{position:relative;z-index:1}
+  .award .wrap{display:flex;gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+  .award .badge{font-size:84px;font-weight:700;line-height:1;color:#fff}
+  .award p{font-size:24px;max-width:760px;color:#fff;font-weight:400}
+  .award p strong{text-transform:uppercase;font-weight:700}
 
   section{padding:110px 0}
+  .tight{padding-top:0}
+  .soft{background:var(--peach-light)}
   .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:start}
-  .intro h2{font-size:clamp(38px,4.5vw,60px);margin-top:12px}
+  .intro h2{font-size:clamp(38px,4.4vw,60px);margin-top:16px}
   .intro p + p{margin-top:16px}
-  .intro .lead{font-size:21px;line-height:1.5}
+  .intro .lead{font-size:23px;line-height:1.45;font-weight:400}
 
-  .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
-  .zone{background:var(--paper);padding:22px 20px}
-  .zone .n{font-family:"Instrument Serif",serif;font-size:34px;color:var(--accent)}
-  .zone h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin:6px 0 6px;letter-spacing:0}
-  .zone p{font-size:14px;color:var(--muted);line-height:1.5}
+  .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--peach);margin-top:64px}
+  .zone{padding:22px 20px}
+  .zone + .zone{border-left:2px solid var(--peach)}
+  .zone .n{font-size:40px;font-weight:700;color:var(--orange);line-height:1}
+  .zone h3{font-size:19px;margin:10px 0 6px}
+  .zone p{font-size:16px;color:var(--muted);line-height:1.45}
 
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
-  .sec-head h2{font-size:clamp(36px,4vw,56px);margin-top:10px}
-  .sec-head p{max-width:420px;color:var(--muted)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(36px,4vw,56px);margin-top:14px}
+  .sec-head p{max-width:440px;color:var(--muted)}
 
-  /* gallery */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid var(--peach);padding-top:36px}
+  .stats .big{font-size:88px;font-weight:700;line-height:1;color:var(--orange)}
+  .stats p{color:var(--muted);font-size:17px;margin-top:8px}
+
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .charts h3{font-size:19px;margin-bottom:18px}
+  .bar{display:grid;grid-template-columns:minmax(150px,48%) 1fr 34px;align-items:center;gap:12px;font-size:16px;padding:5px 0}
+  .bar .trk{height:12px;background:#fff}
+  .bar .fill{display:block;height:100%;background:var(--orange)}
+  .bar .val{font-weight:700;text-align:right}
+  .analogues{margin-top:44px;color:var(--muted);max-width:940px}
+  .analogues strong{color:var(--ink);text-transform:uppercase;font-weight:700}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .pair button,.figure button{border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+  .cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:16px}
+  .cap strong{text-transform:uppercase}
+  .cap span{color:var(--muted)}
+
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+  .level{border-top:4px solid var(--orange);padding-top:18px}
+  .level .n{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);font-weight:700}
+  .level h3,.card h3{font-size:21px;margin:8px 0}
+  .level p,.card p{color:var(--muted);font-size:17px}
+  .figure{border:2px solid var(--peach);background:#fff}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:#fff;padding:22px;border-left:4px solid var(--orange)}
+  .stack{display:grid;gap:18px}
+
   .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(220px,26vw,340px);gap:14px}
-  .gallery button{border:0;padding:0;cursor:zoom-in;background:#ddd;overflow:hidden}
+  .gallery button{border:0;padding:0;cursor:zoom-in;background:#eee;overflow:hidden}
   .gallery button img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
   .gallery button:hover img{transform:scale(1.04)}
-  .gallery .w3{grid-column:span 3}
-  .gallery .w2{grid-column:span 2}
-  .gallery .w4{grid-column:span 4}
+  .gallery .w2{grid-column:span 2} .gallery .w3{grid-column:span 3} .gallery .w4{grid-column:span 4}
 
-  .dark{background:var(--dark);color:#f3e9df}
-  .dark .sec-head p{color:#c9b6a6}
-  .boards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .board button{border:0;padding:0;cursor:zoom-in;background:none;width:100%}
-  .board .cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px}
-  .board .cap span{color:#c9b6a6}
+  /* StepSet slider */
+  .slider{position:relative}
+  .slider .track{position:relative}
+  .slide{display:none}
+  .slide.active{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .slide button{border:2px solid var(--peach);padding:0;background:#fff;cursor:zoom-in;width:100%}
+  .slide figcaption{display:grid;grid-template-columns:110px 260px 1fr;gap:24px;align-items:baseline;margin-top:22px}
+  .slide .num{font-weight:700;color:var(--orange);font-size:20px}
+  .slide figcaption strong{font-size:24px;text-transform:uppercase;font-weight:700}
+  .slide figcaption span:last-child{color:var(--muted)}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .ctrl button{width:52px;height:52px;border:2px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;font-family:inherit}
+  .ctrl button:hover{background:var(--peach)}
+  .dots{display:flex;gap:8px;margin-left:12px}
+  .dots i{width:34px;height:4px;background:var(--line);cursor:pointer}
+  .dots i.on{background:var(--orange)}
 
   .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-  .album button{border:1px solid var(--line);background:#fff;padding:0;cursor:zoom-in;text-align:left}
-  .album button span{display:block;font-size:12px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line)}
+  .album button{border:1px solid var(--line);background:#fff;padding:0;cursor:zoom-in;text-align:left;font-family:inherit}
+  .album button span{display:block;font-size:14px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line);text-transform:uppercase;letter-spacing:.05em}
 
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
-  .btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+  .btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
   .btns{display:flex;flex-wrap:wrap;gap:12px}
 
-  .furniture{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-  .furniture h2{font-size:clamp(36px,4vw,56px);margin:10px 0 18px}
-  .furniture ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
-  .furniture li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
-  .furniture li span{color:var(--muted)}
+  .final{padding:100px 0 120px}
+  .final .wrap{text-align:center}
+  .final h2{font-size:clamp(36px,4vw,56px);color:#fff;margin:14px 0 36px}
+  .final .tag{background:#fff}
+  .final button{border:0;padding:0;background:none;cursor:zoom-in;width:100%;box-shadow:0 30px 60px rgba(120,60,20,.25)}
+  .final p{color:#fff;margin-top:18px;font-size:18px;font-weight:400}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:36px}
-  .stats .big{font-family:"Instrument Serif",serif;font-size:72px;line-height:1;color:var(--accent)}
-  .stats p{color:var(--muted);font-size:15px;margin-top:8px}
-  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .level{border-top:2px solid var(--accent);padding-top:18px}
-  .level .n{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  .level h3,.card h3{font-family:Inter,sans-serif;font-size:18px;font-weight:600;margin:8px 0;letter-spacing:0}
-  .level p,.card p{color:var(--muted);font-size:15px}
-  .soft{background:#efe6dc}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{background:var(--paper);padding:26px;border:1px solid var(--line)}
-  .furniture li{display:block}
-  .furniture li strong{font-weight:600}
-  .charts{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-  .charts h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:16px}
-  .bar{display:grid;grid-template-columns:minmax(150px,46%) 1fr 32px;align-items:center;gap:12px;font-size:14px;padding:5px 0}
-  .bar .lbl{color:var(--ink)}
-  .bar .trk{height:10px;background:#e2d5c7}
-  .bar .fill{display:block;height:100%;background:var(--accent)}
-  .bar .val{font-weight:600;text-align:right}
-  .analogues{margin-top:40px;color:var(--muted);font-size:15px;max-width:900px}
-  .analogues strong{color:var(--ink)}
-  .before .cap span{color:var(--muted)}
-  footer{border-top:1px solid var(--line);padding:56px 0 70px;font-size:15px;color:var(--muted)}
+  footer{padding:56px 0 70px;font-size:16px;color:var(--muted)}
   footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-  footer strong{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
+  footer strong{color:var(--ink);text-transform:uppercase;display:block;margin-bottom:6px;font-weight:700}
 
-  /* lightbox */
   .lb{position:fixed;inset:0;background:rgba(15,9,5,.95);z-index:50;display:none;align-items:center;justify-content:center}
   .lb.open{display:flex}
   .lb img{max-width:94vw;max-height:88vh;object-fit:contain}
@@ -134,21 +155,20 @@
   .lb .x{top:10px;right:14px}
   .lb .prev{left:8px;top:50%;transform:translateY(-50%)}
   .lb .next{right:8px;top:50%;transform:translateY(-50%)}
-  .lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cbb;font-size:14px}
+  .lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cbb;font-size:15px}
 
   @media (max-width:900px){
     nav ul{display:none}
     .facts{grid-template-columns:1fr 1fr}
     .fact:nth-child(3){padding-left:0;border-left:0}
-    .intro,.furniture,.boards{grid-template-columns:1fr;gap:36px}
+    .intro,.pair,.split,.charts,.levels{grid-template-columns:1fr;gap:32px}
     .zones{grid-template-columns:1fr 1fr}
+    .zone + .zone{border-left:0}
     .stats,.cards{grid-template-columns:1fr 1fr}
-    .charts{grid-template-columns:1fr}
-    .levels{grid-template-columns:1fr}
-    .gallery{grid-template-columns:1fr 1fr}
-    .gallery .w3,.gallery .w2,.gallery .w4{grid-column:span 1}
-    .gallery{grid-auto-rows:180px}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+    .gallery .w2,.gallery .w3,.gallery .w4{grid-column:span 1}
     .sec-head{flex-direction:column;align-items:start}
+    .slide figcaption{grid-template-columns:1fr;gap:6px}
     footer .wrap{grid-template-columns:1fr}
     section{padding:76px 0}
     .award .wrap{flex-direction:column;align-items:start;gap:8px}
@@ -161,9 +181,10 @@
   <div class="name">Yana Buhaieva</div>
   <ul>
     <li><a href="#project">Project</a></li>
-    <li><a href="#visuals">Visuals</a></li>
-    <li><a href="#boards">Boards</a></li>
     <li><a href="#research">Research</a></li>
+    <li><a href="#planning">Planning</a></li>
+    <li><a href="#visuals">Visuals</a></li>
+    <li><a href="#stepset">StepSet</a></li>
     <li><a href="#presentation">Presentation</a></li>
     <li><a href="#album">Album</a></li>
   </ul>
@@ -172,8 +193,8 @@
 <header class="hero">
   <img src="renders/render-01.jpg" alt="Coworking atrium of the cultural center with stepped column cladding and bookshelves">
   <div class="content wrap">
-    <div class="eyebrow">Bachelor of Design thesis · 2025</div>
-    <h1>Revitalization of an Industrial Building into a Polyfunctional Cultural Center</h1>
+    <span class="tag">Bachelor of Design thesis · 2025</span>
+    <h1>Revitalization of an Industrial<br> Building into a Polyfunctional<br> Cultural Center</h1>
     <p>Building “Ye”, a 1980s warehouse of the Kyiv distillery, reimagined as a cultural center for 120 visitors: a place to work, read, make music, play and meet, designed around what its future users actually need.</p>
   </div>
 </header>
@@ -187,10 +208,11 @@
   </div>
 </div>
 
-<div class="award">
+<div class="band award" style="background:var(--orange)">
+  <svg class="skyline " viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 214 L0.0 214 L20.0 214 L20.0 189 L40.0 189 L40.0 189 L60.0 189 L80.0 214 L80 214 L80 232 L80.0 232 L95.0 232 L95.0 207 L110.0 207 L110.0 207 L125.0 207 L140.0 232 L140 232 L140 171 L140.0 171 L150.0 171 L150.0 146 L160.0 146 L160.0 121 L170.0 121 L170.0 121 L180.0 121 L190.0 146 L200.0 171 L200 171 L200 175 L200.0 175 L217.5 175 L217.5 150 L235.0 150 L235.0 150 L252.5 150 L270.0 175 L270 175 L270 172 L270.0 172 L285.0 172 L285.0 147 L300.0 147 L300.0 122 L315.0 122 L315.0 122 L330.0 122 L345.0 147 L360.0 172 L360 172 L360 234 L360.0 234 L377.5 234 L377.5 209 L395.0 209 L395.0 209 L412.5 209 L430.0 234 L430 234 L430 179 L430.0 179 L452.5 179 L452.5 154 L475.0 154 L475.0 154 L497.5 154 L520.0 179 L520 179 L520 214 L520.0 214 L537.5 214 L537.5 189 L555.0 189 L555.0 189 L572.5 189 L590.0 214 L590 214 L590 169 L590.0 169 L605.0 169 L605.0 144 L620.0 144 L620.0 144 L635.0 144 L650.0 169 L650 169 L650 217 L650.0 217 L661.6666666666666 217 L661.6666666666666 192 L673.3333333333334 192 L673.3333333333334 167 L685.0 167 L685.0 167 L696.6666666666666 167 L708.3333333333334 192 L720.0 217 L720 217 L720 203 L720.0 203 L737.5 203 L737.5 178 L755.0 178 L755.0 178 L772.5 178 L790.0 203 L790 203 L790 188 L790.0 188 L807.5 188 L807.5 163 L825.0 163 L825.0 163 L842.5 163 L860.0 188 L860 188 L860 234 L860.0 234 L880.0 234 L880.0 209 L900.0 209 L900.0 209 L920.0 209 L940.0 234 L940 234 L940 190 L940.0 190 L955.0 190 L955.0 165 L970.0 165 L970.0 165 L985.0 165 L1000.0 190 L1000 190 L1000 204 L1000.0 204 L1015.0 204 L1015.0 179 L1030.0 179 L1030.0 154 L1045.0 154 L1045.0 154 L1060.0 154 L1075.0 179 L1090.0 204 L1090 204 L1090 210 L1090.0 210 L1105.0 210 L1105.0 185 L1120.0 185 L1120.0 160 L1135.0 160 L1135.0 160 L1150.0 160 L1165.0 185 L1180.0 210 L1180 210 L1180 187 L1180.0 187 L1200.0 187 L1200.0 162 L1220.0 162 L1220.0 162 L1240.0 162 L1260.0 187 L1260 187 L1260 202 L1260.0 202 L1277.5 202 L1277.5 177 L1295.0 177 L1295.0 177 L1312.5 177 L1330.0 202 L1330 202 L1330 221 L1330.0 221 L1345.0 221 L1345.0 196 L1360.0 196 L1360.0 171 L1375.0 171 L1375.0 171 L1390.0 171 L1405.0 196 L1420.0 221 L1420 221 L1420 179 L1420.0 179 L1440.0 179 L1440.0 154 L1460.0 154 L1460.0 154 L1480.0 154 L1500.0 179 L1500 179 L1440 220 Z" fill="#efc496"/><path d="M0 220 L0 158 L0.0 158 L22.5 158 L22.5 133 L45.0 133 L45.0 133 L67.5 133 L90.0 158 L90 158 L90 168 L90.0 168 L101.66666666666667 168 L101.66666666666667 143 L113.33333333333333 143 L113.33333333333333 118 L125.0 118 L125.0 118 L136.66666666666666 118 L148.33333333333334 143 L160.0 168 L160 168 L160 155 L160.0 155 L175.0 155 L175.0 130 L190.0 130 L190.0 130 L205.0 130 L220.0 155 L220 155 L220 178 L220.0 178 L233.33333333333334 178 L233.33333333333334 153 L246.66666666666666 153 L246.66666666666666 128 L260.0 128 L260.0 128 L273.3333333333333 128 L286.6666666666667 153 L300.0 178 L300 178 L300 126 L300.0 126 L322.5 126 L322.5 101 L345.0 101 L345.0 101 L367.5 101 L390.0 126 L390 126 L390 123 L390.0 123 L403.3333333333333 123 L403.3333333333333 98 L416.6666666666667 98 L416.6666666666667 73 L430.0 73 L430.0 73 L443.3333333333333 73 L456.6666666666667 98 L470.0 123 L470 123 L470 172 L470.0 172 L480.0 172 L480.0 147 L490.0 147 L490.0 122 L500.0 122 L500.0 122 L510.0 122 L520.0 147 L530.0 172 L530 172 L530 159 L530.0 159 L543.3333333333334 159 L543.3333333333334 134 L556.6666666666666 134 L556.6666666666666 109 L570.0 109 L570.0 109 L583.3333333333334 109 L596.6666666666666 134 L610.0 159 L610 159 L610 160 L610.0 160 L620.0 160 L620.0 135 L630.0 135 L630.0 110 L640.0 110 L640.0 110 L650.0 110 L660.0 135 L670.0 160 L670 160 L670 178 L670.0 178 L687.5 178 L687.5 153 L705.0 153 L705.0 153 L722.5 153 L740.0 178 L740 178 L740 151 L740.0 151 L755.0 151 L755.0 126 L770.0 126 L770.0 126 L785.0 126 L800.0 151 L800 151 L800 165 L800.0 165 L817.5 165 L817.5 140 L835.0 140 L835.0 140 L852.5 140 L870.0 165 L870 165 L870 125 L870.0 125 L885.0 125 L885.0 100 L900.0 100 L900.0 75 L915.0 75 L915.0 75 L930.0 75 L945.0 100 L960.0 125 L960 125 L960 166 L960.0 166 L971.6666666666666 166 L971.6666666666666 141 L983.3333333333334 141 L983.3333333333334 116 L995.0 116 L995.0 116 L1006.6666666666666 116 L1018.3333333333334 141 L1030.0 166 L1030 166 L1030 170 L1030.0 170 L1050.0 170 L1050.0 145 L1070.0 145 L1070.0 145 L1090.0 145 L1110.0 170 L1110 170 L1110 160 L1110.0 160 L1123.3333333333333 160 L1123.3333333333333 135 L1136.6666666666667 135 L1136.6666666666667 110 L1150.0 110 L1150.0 110 L1163.3333333333333 110 L1176.6666666666667 135 L1190.0 160 L1190 160 L1190 134 L1190.0 134 L1212.5 134 L1212.5 109 L1235.0 109 L1235.0 109 L1257.5 109 L1280.0 134 L1280 134 L1280 134 L1280.0 134 L1295.0 134 L1295.0 109 L1310.0 109 L1310.0 109 L1325.0 109 L1340.0 134 L1340 134 L1340 116 L1340.0 116 L1357.5 116 L1357.5 91 L1375.0 91 L1375.0 91 L1392.5 91 L1410.0 116 L1410 116 L1410 148 L1410.0 148 L1432.5 148 L1432.5 123 L1455.0 123 L1455.0 123 L1477.5 123 L1500.0 148 L1500 148 L1440 220 Z" fill="#e9ad74"/><path d="M0 220 L0 89 L0.0 89 L20.0 89 L20.0 64 L40.0 64 L40.0 64 L60.0 64 L80.0 89 L80 89 L80 111 L80.0 111 L95.0 111 L95.0 86 L110.0 86 L110.0 61 L125.0 61 L125.0 61 L140.0 61 L155.0 86 L170.0 111 L170 111 L170 129 L170.0 129 L187.5 129 L187.5 104 L205.0 104 L205.0 104 L222.5 104 L240.0 129 L240 129 L240 122 L240.0 122 L255.0 122 L255.0 97 L270.0 97 L270.0 72 L285.0 72 L285.0 72 L300.0 72 L315.0 97 L330.0 122 L330 122 L330 132 L330.0 132 L352.5 132 L352.5 107 L375.0 107 L375.0 107 L397.5 107 L420.0 132 L420 132 L420 95 L420.0 95 L442.5 95 L442.5 70 L465.0 70 L465.0 70 L487.5 70 L510.0 95 L510 95 L510 127 L510.0 127 L525.0 127 L525.0 102 L540.0 102 L540.0 102 L555.0 102 L570.0 127 L570 127 L570 114 L570.0 114 L587.5 114 L587.5 89 L605.0 89 L605.0 89 L622.5 89 L640.0 114 L640 114 L640 71 L640.0 71 L655.0 71 L655.0 46 L670.0 46 L670.0 46 L685.0 46 L700.0 71 L700 71 L700 117 L700.0 117 L717.5 117 L717.5 92 L735.0 92 L735.0 92 L752.5 92 L770.0 117 L770 117 L770 97 L770.0 97 L785.0 97 L785.0 72 L800.0 72 L800.0 72 L815.0 72 L830.0 97 L830 97 L830 103 L830.0 103 L852.5 103 L852.5 78 L875.0 78 L875.0 78 L897.5 78 L920.0 103 L920 103 L920 131 L920.0 131 L933.3333333333334 131 L933.3333333333334 106 L946.6666666666666 106 L946.6666666666666 81 L960.0 81 L960.0 81 L973.3333333333334 81 L986.6666666666666 106 L1000.0 131 L1000 131 L1000 133 L1000.0 133 L1015.0 133 L1015.0 108 L1030.0 108 L1030.0 108 L1045.0 108 L1060.0 133 L1060 133 L1060 132 L1060.0 132 L1075.0 132 L1075.0 107 L1090.0 107 L1090.0 82 L1105.0 82 L1105.0 82 L1120.0 82 L1135.0 107 L1150.0 132 L1150 132 L1150 89 L1150.0 89 L1170.0 89 L1170.0 64 L1190.0 64 L1190.0 64 L1210.0 64 L1230.0 89 L1230 89 L1230 104 L1230.0 104 L1240.0 104 L1240.0 79 L1250.0 79 L1250.0 54 L1260.0 54 L1260.0 54 L1270.0 54 L1280.0 79 L1290.0 104 L1290 104 L1290 137 L1290.0 137 L1312.5 137 L1312.5 112 L1335.0 112 L1335.0 112 L1357.5 112 L1380.0 137 L1380 137 L1380 138 L1380.0 138 L1395.0 138 L1395.0 113 L1410.0 113 L1410.0 113 L1425.0 113 L1440.0 138 L1440 138 L1440 220 Z" fill="#e39c5f"/></svg>
   <div class="wrap">
     <div class="badge">1st</div>
-    <p><strong>1st place, Interior category</strong> at the XXX International Diploma Projects Competition, October 2025.</p>
+    <p><strong>1st place, Interior category</strong><br>XXX International Diploma Projects Competition, October 2025</p>
   </div>
 </div>
 
@@ -198,7 +220,7 @@
   <div class="wrap">
     <div class="intro">
       <div>
-        <div class="eyebrow">The project</div>
+        <span class="tag">The project</span>
         <h2>Keeping the factory’s character, giving it a new public life</h2>
       </div>
       <div>
@@ -212,14 +234,14 @@
     <div class="zones">
       <div class="zone"><div class="n">01</div><h3>Café and shelter</h3><p>A café on the ground floor that also works as a shelter.</p></div>
       <div class="zone"><div class="n">02</div><h3>Relaxation zone</h3><p>Soft seating and reading corners along the windows.</p></div>
-      <div class="zone"><div class="n">03</div><h3>Audio art zone</h3><p>A space for music, rehearsals and listening.</p></div>
-      <div class="zone"><div class="n">04</div><h3>Children’s zone</h3><p>House-shaped niches for play and learning.</p></div>
-      <div class="zone"><div class="n">05</div><h3>Coworking</h3><p>A double-height atrium with shared work tables and a library.</p></div>
+      <div class="zone"><div class="n">03</div><h3>Audio art zone</h3><p>Instruments free to use, a record stand and a waiting area.</p></div>
+      <div class="zone"><div class="n">04</div><h3>Children’s zone</h3><p>An interactive wall and tables at different heights.</p></div>
+      <div class="zone"><div class="n">05</div><h3>Coworking</h3><p>Shared work tables, a library and a media zone on level 2.</p></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="tight">
   <div class="wrap">
     <div class="stats">
       <div><div class="big">55</div><p>respondents surveyed to decide which functions the center needs and where each one goes</p></div>
@@ -233,7 +255,7 @@
 <section class="soft" id="research">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Research</div><h2>What 55 people asked for</h2></div>
+      <div><span class="tag">Research</span><h2>What 55 people asked for</h2></div>
       <p>A survey of 55 respondents of different ages and backgrounds shaped which zones the center includes and where they sit. Numbers show how many people chose each option.</p>
     </div>
     <div class="charts">
@@ -266,125 +288,129 @@
 <section>
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Starting point</div><h2>From abandoned warehouse to concept</h2></div>
-      <p>The building today, and the design concept built from the brick stepped and arched details of the main factory facade.</p>
+      <div><span class="tag">Starting point</span><h2>From abandoned warehouse to concept</h2></div>
+      <p>The building today, and the design concept built from the stepped and arched brick details of the main factory facade.</p>
     </div>
-    <div class="boards before">
-      <div class="board"><button data-full="extra/before.jpg"><img loading="lazy" src="extra/before.jpg" alt="Photos of the warehouse in its current abandoned state"></button><div class="cap">The building today <span>Photo survey</span></div></div>
-      <div class="board"><button data-full="extra/concept.jpg"><img loading="lazy" src="extra/concept.jpg" alt="Design concept moodboard with stepped and arched motifs"></button><div class="cap">Design concept <span>Facade motifs, palette, furniture</span></div></div>
+    <div class="pair">
+      <div><button data-full="extra/before.jpg"><img loading="lazy" src="extra/before.jpg" alt="Photos of the warehouse in its current abandoned state"></button><div class="cap"><strong>The building today</strong><span>Photo survey</span></div></div>
+      <div><button data-full="extra/concept.jpg"><img loading="lazy" src="extra/concept.jpg" alt="Design concept moodboard with stepped and arched motifs"></button><div class="cap"><strong>Design concept</strong><span>Facade motifs, palette, furniture</span></div></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="soft" id="planning">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Planning</div><h2>Three levels, one open grid</h2></div>
+      <div><span class="tag">Planning</span><h2>Three levels, one open grid</h2></div>
       <p>Each zone was placed by its priority for the audience, how often respondents mentioned it and what the building allows. Visitor and staff routes are planned separately.</p>
     </div>
+    <div class="figure"><button data-full="slides/slide-17.jpg"><img loading="lazy" src="slides/slide-17.jpg" alt="Functional zoning schemes for all three levels"></button></div>
     <div class="levels">
       <div class="level"><div class="n">Level 1</div><h3>Open public space</h3><p>Reception and cloakroom, relaxation and conversation areas, a games zone with tables for video and board games, the café and shelter with modular transformer furniture, a children’s zone for creativity and play, and an audio art zone with instruments free to use.</p></div>
       <div class="level"><div class="n">Level 2</div><h3>Creative and intellectual work</h3><p>A visual art zone with equipment, coworking for work and study, a media zone for creating digital content, a library and education block with reading places, and a quiet work room.</p></div>
-      <div class="level"><div class="n">Level 3</div><h3>Mezzanine</h3><p>An exhibition area for creative work, overlooking the floor below, and an administrative area for the center’s staff.</p></div>
+      <div class="level"><div class="n">Level 3 · Mezzanine</div><h3>Exhibition and staff</h3><p>An exhibition area for creative work, overlooking the floor below, and an administrative area for the center’s staff.</p></div>
+    </div>
+    <div class="pair" style="margin-top:56px">
+      <div><button data-full="slides/slide-18.jpg"><img loading="lazy" src="slides/thumbs/slide-18.jpg" alt="Furnishing plans"></button><div class="cap"><strong>Furnishing plans</strong><span>Levels 1–3</span></div></div>
+      <div><button data-full="renders/render-09.jpg"><img loading="lazy" src="renders/render-09-sm.jpg" alt="Level 2 with the mezzanine above"></button><div class="cap"><strong>Level 2 and mezzanine</strong><span>Visualisation</span></div></div>
     </div>
   </div>
 </section>
 
-<section class="soft">
+<section id="interventions">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Interventions</div><h2>Small changes, big shift</h2></div>
+      <div><span class="tag">Interventions</span><h2>Small changes, big shift</h2></div>
       <p>The building’s strengths were kept: the open plan, the freight lift, the service stairs and the zigzag ceiling.</p>
     </div>
-    <div class="cards">
-      <div class="card"><h3>Accessible entrance</h3><p>The old entrance did not meet inclusion requirements, so it was replaced with a ramp and easier stairs. Level 1 includes an accessible toilet.</p></div>
-      <div class="card"><h3>Café that becomes a shelter</h3><p>The centre of level 1 turns into a protected zone: partitions with sliding doors on rails close automatically during an alarm.</p></div>
-      <div class="card"><h3>New mezzanine</h3><p>The high ceiling of level 2 made room for a balcony level with a view down to the floor below. Spiral stairs link the levels inside each zone.</p></div>
-      <div class="card"><h3>Ceiling and light</h3><p>The zigzag ceiling relief was kept with a slatted ceiling and built-in linear lights that follow its geometry, plus pendant lights over work areas.</p></div>
-      <div class="card"><h3>Floors</h3><p>Poured epoxy terrazzo for high-traffic areas, wood-texture laminate in quieter spaces such as the reading places around columns, and tiles in the toilets.</p></div>
-      <div class="card"><h3>Walls</h3><p>Light walls with accents in Corten steel and steel on the moving partitions, herringbone tiles in the café and MDF, all referring back to the historic facade.</p></div>
+    <div class="split">
+      <div class="stack">
+        <div class="figure"><button data-full="slides/slide-13.jpg"><img loading="lazy" src="slides/thumbs/slide-13.jpg" alt="Demolition plans"></button></div>
+        <div class="figure"><button data-full="slides/slide-15.jpg"><img loading="lazy" src="slides/thumbs/slide-15.jpg" alt="Replanning plans"></button></div>
+        <div><button style="border:0;padding:0;background:none;cursor:zoom-in;width:100%" data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" alt="Café that becomes a shelter"></button><div class="cap"><strong>Café and shelter</strong><span>Visualisation</span></div></div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Accessible entrance</h3><p>The old entrance did not meet inclusion requirements, so it was replaced with a ramp and easier stairs. Level 1 includes an accessible toilet.</p></div>
+        <div class="card"><h3>Café that becomes a shelter</h3><p>The centre of level 1 turns into a protected zone: partitions with sliding doors on rails close automatically during an alarm.</p></div>
+        <div class="card"><h3>New mezzanine</h3><p>The high ceiling of level 2 made room for a balcony level with a view down to the floor below. Spiral stairs link the levels inside each zone.</p></div>
+        <div class="card"><h3>Ceiling and light</h3><p>The zigzag ceiling relief was kept with a slatted ceiling and built-in linear lights that follow its geometry, plus pendant lights over work areas.</p></div>
+        <div class="card"><h3>Floors</h3><p>Poured epoxy terrazzo in high-traffic areas, wood-texture laminate in quieter spaces such as the reading places around columns, tiles in the toilets.</p></div>
+        <div class="card"><h3>Walls</h3><p>Light walls with accents in Corten steel and steel on the moving partitions, herringbone tiles in the café and MDF, all referring back to the historic facade.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="visuals">
+<section id="visuals" class="tight">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Visualisations</div><h2>Inside the center</h2></div>
+      <div><span class="tag">Visualisations</span><h2>Inside the center</h2></div>
       <p>3D visualisations of the main zones. Click any image to view it full size.</p>
     </div>
-    <div class="gallery" id="gallery">
-      <button class="w4" data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" alt="Café and shelter zone"></button>
-      <button class="w2" data-full="renders/render-03.jpg"><img loading="lazy" src="renders/render-03-sm.jpg" alt="Café seating against the stepped wall"></button>
-      <button class="w3" data-full="renders/render-04.jpg"><img loading="lazy" src="renders/render-04-sm.jpg" alt="Relaxation zone by the windows"></button>
-      <button class="w3" data-full="renders/render-05.jpg"><img loading="lazy" src="renders/render-05-sm.jpg" alt="Audio art zone with drum kit and guitars"></button>
-      <button class="w3" data-full="renders/render-06.jpg"><img loading="lazy" src="renders/render-06-sm.jpg" alt="Children’s zone with play house"></button>
-      <button class="w3" data-full="renders/render-07.jpg"><img loading="lazy" src="renders/render-07-sm.jpg" alt="Coworking tables and studio"></button>
-      <button class="w2" data-full="renders/render-08.jpg"><img loading="lazy" src="renders/render-08-sm.jpg" alt="Coworking with library shelves"></button>
-      <button class="w2" data-full="renders/render-09.jpg"><img loading="lazy" src="renders/render-09-sm.jpg" alt="Atrium with mezzanine"></button>
-      <button class="w2" data-full="renders/render-10.jpg"><img loading="lazy" src="renders/render-10-sm.jpg" alt="Coworking hall overview"></button>
-      <button class="w4" data-full="renders/render-11.jpg"><img loading="lazy" src="renders/render-11-sm.jpg" alt="Atrium seen from the mezzanine"></button>
-      <button class="w2" data-full="renders/render-12.jpg"><img loading="lazy" src="renders/render-12-sm.jpg" alt="StepSet furniture detail"></button>
+    <div class="gallery">
+<button class="w4" data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" alt="Café and shelter zone"></button>
+<button class="w2" data-full="renders/render-03.jpg"><img loading="lazy" src="renders/render-03-sm.jpg" alt="Café seating against the stepped wall"></button>
+<button class="w3" data-full="renders/render-04.jpg"><img loading="lazy" src="renders/render-04-sm.jpg" alt="Relaxation zone by the windows"></button>
+<button class="w3" data-full="renders/render-05.jpg"><img loading="lazy" src="renders/render-05-sm.jpg" alt="Audio art zone with drum kit and guitars"></button>
+<button class="w3" data-full="renders/render-06.jpg"><img loading="lazy" src="renders/render-06-sm.jpg" alt="Children’s zone with play house"></button>
+<button class="w3" data-full="renders/render-07.jpg"><img loading="lazy" src="renders/render-07-sm.jpg" alt="Coworking tables and media studio"></button>
+<button class="w2" data-full="renders/render-08.jpg"><img loading="lazy" src="renders/render-08-sm.jpg" alt="Coworking with library shelves"></button>
+<button class="w2" data-full="renders/render-09.jpg"><img loading="lazy" src="renders/render-09-sm.jpg" alt="Atrium with mezzanine"></button>
+<button class="w2" data-full="renders/render-10.jpg"><img loading="lazy" src="renders/render-10-sm.jpg" alt="Coworking hall overview"></button>
+<button class="w4" data-full="renders/render-11.jpg"><img loading="lazy" src="renders/render-11-sm.jpg" alt="Atrium seen from the mezzanine"></button>
+<button class="w2" data-full="renders/render-12.jpg"><img loading="lazy" src="renders/render-12-sm.jpg" alt="Furniture detail"></button>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap furniture">
-    <img src="album/page-31.jpg" alt="StepSet stool-bench drawings" loading="lazy" style="border:1px solid var(--line);background:#fff">
-    <div>
-      <div class="eyebrow">Custom furniture</div>
-      <h2>StepSet</h2>
-      <p>An original furniture collection designed for the center and inspired by the stepped forms of the main factory facade.</p>
-      <ul>
-        <li><div><strong>Modular table</strong><br><span>For individual or team work, with a built-in push-to-open partition, sockets and cable openings.</span></div></li>
-        <li><div><strong>Fixed bench</strong><br><span>For the relaxation zone, with strict geometry and built-in sockets.</span></div></li>
-        <li><div><strong>Transforming stool-bench</strong><br><span>Made for the café and shelter: separate seats day to day, a bench for five people during an alarm.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="boards" class="dark">
+<section class="soft" id="stepset">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Presentation boards</div><h2>A0 board and competition board</h2></div>
-      <p>The defence board and the version submitted to the International Diploma Projects Competition.</p>
+      <div><span class="tag">Custom furniture</span><h2>StepSet collection</h2><p style="margin-top:14px;color:var(--muted);max-width:620px">An original furniture collection designed for the center and inspired by the stepped forms of the main factory facade.</p></div>
+      <div class="ctrl"><button id="ssPrev" aria-label="Previous">‹</button><button id="ssNext" aria-label="Next">›</button><div class="dots" id="ssDots"><i class="on"></i><i></i><i></i></div></div>
     </div>
-    <div class="boards">
-      <div class="board">
-        <button data-full="boards/board-a0.jpg"><img loading="lazy" src="boards/board-a0-sm.jpg" alt="A0 presentation board"></button>
-        <div class="cap">A0 defence board <span>2025</span></div>
-      </div>
-      <div class="board">
-        <button data-full="boards/board-competition.jpg"><img loading="lazy" src="boards/board-competition-sm.jpg" alt="Competition board"></button>
-        <div class="cap">Competition board <span>1st place, Oct 2025</span></div>
-      </div>
-    </div>
+    <div class="slider"><div class="track" id="ssTrack">
+<figure class="slide active"><button data-full="slides/slide-24.jpg"><img loading="lazy" src="slides/slide-24.jpg" alt="StepSet Modular table drawings and visualisations"></button>
+      <figcaption><span class="num">01 / 03</span><strong>Modular table</strong><span>For individual or team work, with a built-in push-to-open partition, sockets and cable openings, so it suits both study and work.</span></figcaption></figure>
+<figure class="slide"><button data-full="slides/slide-25.jpg"><img loading="lazy" src="slides/slide-25.jpg" alt="StepSet Fixed bench drawings and visualisations"></button>
+      <figcaption><span class="num">02 / 03</span><strong>Fixed bench</strong><span>Placed in the relaxation zone, with strict geometry and built-in sockets.</span></figcaption></figure>
+<figure class="slide"><button data-full="slides/slide-26.jpg"><img loading="lazy" src="slides/slide-26.jpg" alt="StepSet Transforming stool-bench drawings and visualisations"></button>
+      <figcaption><span class="num">03 / 03</span><strong>Transforming stool-bench</strong><span>Made for the café and shelter: separate seats day to day, a bench for five people during an air raid alert.</span></figcaption></figure>
+    </div></div>
   </div>
 </section>
 
-<section id="presentation" class="soft">
+<section id="presentation">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Defence presentation</div><h2>The presentation, slide by slide</h2></div>
+      <div><span class="tag">Defence presentation</span><h2>The presentation, slide by slide</h2></div>
       <p>The slides shown at the thesis defence, from the relevance of the topic to the final board.</p>
     </div>
-    <div class="album deck" id="deckGrid"></div>
+    <div class="album" id="deckGrid"></div>
   </div>
 </section>
 
-<section id="album">
+<section id="album" class="soft">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Drawings album</div><h2>The full album, 31 sheets</h2></div>
+      <div><span class="tag">Drawings album</span><h2>The full album, 31 sheets</h2></div>
       <div class="btns">
         <a class="btn" href="Buhaieva_Yana_Bachelor_Thesis_Album.pdf" download>Download album (PDF)</a>
         <a class="btn ghost" href="https://er.nau.edu.ua/handle/NAU/67526" target="_blank" rel="noopener">Read the paper</a>
       </div>
     </div>
-    <p style="color:var(--muted);max-width:720px;margin:-16px 0 36px">Site plan, floor plans and functional zoning for three levels, furnishing plans, finishes, lighting, wall elevations, furniture specifications and custom furniture drawings.</p>
+    <p style="color:var(--muted);max-width:760px;margin:-16px 0 36px">Site plan, floor plans and functional zoning for three levels, furnishing plans, finishes, lighting, wall elevations, furniture specifications and custom furniture drawings.</p>
     <div class="album" id="albumGrid"></div>
+  </div>
+</section>
+
+<section class="band final" style="background:var(--peach)">
+  <svg class="skyline " viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220 L0 214 L0.0 214 L20.0 214 L20.0 189 L40.0 189 L40.0 189 L60.0 189 L80.0 214 L80 214 L80 232 L80.0 232 L95.0 232 L95.0 207 L110.0 207 L110.0 207 L125.0 207 L140.0 232 L140 232 L140 171 L140.0 171 L150.0 171 L150.0 146 L160.0 146 L160.0 121 L170.0 121 L170.0 121 L180.0 121 L190.0 146 L200.0 171 L200 171 L200 175 L200.0 175 L217.5 175 L217.5 150 L235.0 150 L235.0 150 L252.5 150 L270.0 175 L270 175 L270 172 L270.0 172 L285.0 172 L285.0 147 L300.0 147 L300.0 122 L315.0 122 L315.0 122 L330.0 122 L345.0 147 L360.0 172 L360 172 L360 234 L360.0 234 L377.5 234 L377.5 209 L395.0 209 L395.0 209 L412.5 209 L430.0 234 L430 234 L430 179 L430.0 179 L452.5 179 L452.5 154 L475.0 154 L475.0 154 L497.5 154 L520.0 179 L520 179 L520 214 L520.0 214 L537.5 214 L537.5 189 L555.0 189 L555.0 189 L572.5 189 L590.0 214 L590 214 L590 169 L590.0 169 L605.0 169 L605.0 144 L620.0 144 L620.0 144 L635.0 144 L650.0 169 L650 169 L650 217 L650.0 217 L661.6666666666666 217 L661.6666666666666 192 L673.3333333333334 192 L673.3333333333334 167 L685.0 167 L685.0 167 L696.6666666666666 167 L708.3333333333334 192 L720.0 217 L720 217 L720 203 L720.0 203 L737.5 203 L737.5 178 L755.0 178 L755.0 178 L772.5 178 L790.0 203 L790 203 L790 188 L790.0 188 L807.5 188 L807.5 163 L825.0 163 L825.0 163 L842.5 163 L860.0 188 L860 188 L860 234 L860.0 234 L880.0 234 L880.0 209 L900.0 209 L900.0 209 L920.0 209 L940.0 234 L940 234 L940 190 L940.0 190 L955.0 190 L955.0 165 L970.0 165 L970.0 165 L985.0 165 L1000.0 190 L1000 190 L1000 204 L1000.0 204 L1015.0 204 L1015.0 179 L1030.0 179 L1030.0 154 L1045.0 154 L1045.0 154 L1060.0 154 L1075.0 179 L1090.0 204 L1090 204 L1090 210 L1090.0 210 L1105.0 210 L1105.0 185 L1120.0 185 L1120.0 160 L1135.0 160 L1135.0 160 L1150.0 160 L1165.0 185 L1180.0 210 L1180 210 L1180 187 L1180.0 187 L1200.0 187 L1200.0 162 L1220.0 162 L1220.0 162 L1240.0 162 L1260.0 187 L1260 187 L1260 202 L1260.0 202 L1277.5 202 L1277.5 177 L1295.0 177 L1295.0 177 L1312.5 177 L1330.0 202 L1330 202 L1330 221 L1330.0 221 L1345.0 221 L1345.0 196 L1360.0 196 L1360.0 171 L1375.0 171 L1375.0 171 L1390.0 171 L1405.0 196 L1420.0 221 L1420 221 L1420 179 L1420.0 179 L1440.0 179 L1440.0 154 L1460.0 154 L1460.0 154 L1480.0 154 L1500.0 179 L1500 179 L1440 220 Z" fill="#efc496"/><path d="M0 220 L0 158 L0.0 158 L22.5 158 L22.5 133 L45.0 133 L45.0 133 L67.5 133 L90.0 158 L90 158 L90 168 L90.0 168 L101.66666666666667 168 L101.66666666666667 143 L113.33333333333333 143 L113.33333333333333 118 L125.0 118 L125.0 118 L136.66666666666666 118 L148.33333333333334 143 L160.0 168 L160 168 L160 155 L160.0 155 L175.0 155 L175.0 130 L190.0 130 L190.0 130 L205.0 130 L220.0 155 L220 155 L220 178 L220.0 178 L233.33333333333334 178 L233.33333333333334 153 L246.66666666666666 153 L246.66666666666666 128 L260.0 128 L260.0 128 L273.3333333333333 128 L286.6666666666667 153 L300.0 178 L300 178 L300 126 L300.0 126 L322.5 126 L322.5 101 L345.0 101 L345.0 101 L367.5 101 L390.0 126 L390 126 L390 123 L390.0 123 L403.3333333333333 123 L403.3333333333333 98 L416.6666666666667 98 L416.6666666666667 73 L430.0 73 L430.0 73 L443.3333333333333 73 L456.6666666666667 98 L470.0 123 L470 123 L470 172 L470.0 172 L480.0 172 L480.0 147 L490.0 147 L490.0 122 L500.0 122 L500.0 122 L510.0 122 L520.0 147 L530.0 172 L530 172 L530 159 L530.0 159 L543.3333333333334 159 L543.3333333333334 134 L556.6666666666666 134 L556.6666666666666 109 L570.0 109 L570.0 109 L583.3333333333334 109 L596.6666666666666 134 L610.0 159 L610 159 L610 160 L610.0 160 L620.0 160 L620.0 135 L630.0 135 L630.0 110 L640.0 110 L640.0 110 L650.0 110 L660.0 135 L670.0 160 L670 160 L670 178 L670.0 178 L687.5 178 L687.5 153 L705.0 153 L705.0 153 L722.5 153 L740.0 178 L740 178 L740 151 L740.0 151 L755.0 151 L755.0 126 L770.0 126 L770.0 126 L785.0 126 L800.0 151 L800 151 L800 165 L800.0 165 L817.5 165 L817.5 140 L835.0 140 L835.0 140 L852.5 140 L870.0 165 L870 165 L870 125 L870.0 125 L885.0 125 L885.0 100 L900.0 100 L900.0 75 L915.0 75 L915.0 75 L930.0 75 L945.0 100 L960.0 125 L960 125 L960 166 L960.0 166 L971.6666666666666 166 L971.6666666666666 141 L983.3333333333334 141 L983.3333333333334 116 L995.0 116 L995.0 116 L1006.6666666666666 116 L1018.3333333333334 141 L1030.0 166 L1030 166 L1030 170 L1030.0 170 L1050.0 170 L1050.0 145 L1070.0 145 L1070.0 145 L1090.0 145 L1110.0 170 L1110 170 L1110 160 L1110.0 160 L1123.3333333333333 160 L1123.3333333333333 135 L1136.6666666666667 135 L1136.6666666666667 110 L1150.0 110 L1150.0 110 L1163.3333333333333 110 L1176.6666666666667 135 L1190.0 160 L1190 160 L1190 134 L1190.0 134 L1212.5 134 L1212.5 109 L1235.0 109 L1235.0 109 L1257.5 109 L1280.0 134 L1280 134 L1280 134 L1280.0 134 L1295.0 134 L1295.0 109 L1310.0 109 L1310.0 109 L1325.0 109 L1340.0 134 L1340 134 L1340 116 L1340.0 116 L1357.5 116 L1357.5 91 L1375.0 91 L1375.0 91 L1392.5 91 L1410.0 116 L1410 116 L1410 148 L1410.0 148 L1432.5 148 L1432.5 123 L1455.0 123 L1455.0 123 L1477.5 123 L1500.0 148 L1500 148 L1440 220 Z" fill="#e9ad74"/><path d="M0 220 L0 89 L0.0 89 L20.0 89 L20.0 64 L40.0 64 L40.0 64 L60.0 64 L80.0 89 L80 89 L80 111 L80.0 111 L95.0 111 L95.0 86 L110.0 86 L110.0 61 L125.0 61 L125.0 61 L140.0 61 L155.0 86 L170.0 111 L170 111 L170 129 L170.0 129 L187.5 129 L187.5 104 L205.0 104 L205.0 104 L222.5 104 L240.0 129 L240 129 L240 122 L240.0 122 L255.0 122 L255.0 97 L270.0 97 L270.0 72 L285.0 72 L285.0 72 L300.0 72 L315.0 97 L330.0 122 L330 122 L330 132 L330.0 132 L352.5 132 L352.5 107 L375.0 107 L375.0 107 L397.5 107 L420.0 132 L420 132 L420 95 L420.0 95 L442.5 95 L442.5 70 L465.0 70 L465.0 70 L487.5 70 L510.0 95 L510 95 L510 127 L510.0 127 L525.0 127 L525.0 102 L540.0 102 L540.0 102 L555.0 102 L570.0 127 L570 127 L570 114 L570.0 114 L587.5 114 L587.5 89 L605.0 89 L605.0 89 L622.5 89 L640.0 114 L640 114 L640 71 L640.0 71 L655.0 71 L655.0 46 L670.0 46 L670.0 46 L685.0 46 L700.0 71 L700 71 L700 117 L700.0 117 L717.5 117 L717.5 92 L735.0 92 L735.0 92 L752.5 92 L770.0 117 L770 117 L770 97 L770.0 97 L785.0 97 L785.0 72 L800.0 72 L800.0 72 L815.0 72 L830.0 97 L830 97 L830 103 L830.0 103 L852.5 103 L852.5 78 L875.0 78 L875.0 78 L897.5 78 L920.0 103 L920 103 L920 131 L920.0 131 L933.3333333333334 131 L933.3333333333334 106 L946.6666666666666 106 L946.6666666666666 81 L960.0 81 L960.0 81 L973.3333333333334 81 L986.6666666666666 106 L1000.0 131 L1000 131 L1000 133 L1000.0 133 L1015.0 133 L1015.0 108 L1030.0 108 L1030.0 108 L1045.0 108 L1060.0 133 L1060 133 L1060 132 L1060.0 132 L1075.0 132 L1075.0 107 L1090.0 107 L1090.0 82 L1105.0 82 L1105.0 82 L1120.0 82 L1135.0 107 L1150.0 132 L1150 132 L1150 89 L1150.0 89 L1170.0 89 L1170.0 64 L1190.0 64 L1190.0 64 L1210.0 64 L1230.0 89 L1230 89 L1230 104 L1230.0 104 L1240.0 104 L1240.0 79 L1250.0 79 L1250.0 54 L1260.0 54 L1260.0 54 L1270.0 54 L1280.0 79 L1290.0 104 L1290 104 L1290 137 L1290.0 137 L1312.5 137 L1312.5 112 L1335.0 112 L1335.0 112 L1357.5 112 L1380.0 137 L1380 137 L1380 138 L1380.0 138 L1395.0 138 L1395.0 113 L1410.0 113 L1410.0 113 L1425.0 113 L1440.0 138 L1440 138 L1440 220 Z" fill="#e39c5f"/></svg>
+  <div class="wrap">
+    <span class="tag">Competition board · 1st place</span>
+    <h2>The board that won</h2>
+    <button data-full="boards/board-competition.jpg"><img loading="lazy" src="boards/board-competition-sm.jpg" alt="Competition board"></button>
+    <p>XXX International Diploma Projects Competition, Interior category, October 2025</p>
   </div>
 </section>
 
@@ -405,25 +431,36 @@
 </div>
 
 <script>
-  // album grid
-  const grid = document.getElementById('albumGrid');
-  for (let i = 1; i <= 31; i++) {
-    const n = String(i).padStart(2, '0');
-    const b = document.createElement('button');
-    b.dataset.full = `album/page-${n}.jpg`;
-    b.innerHTML = `<img loading="lazy" src="album/thumbs/page-${n}.jpg" alt="Album sheet ${i}"><span>Sheet ${i}</span>`;
-    grid.appendChild(b);
+  function fill(id, n, path, thumb, label, skip) {
+    const g = document.getElementById(id);
+    for (let i = 1; i <= n; i++) {
+      if (skip && skip.includes(i)) continue;
+      const k = String(i).padStart(2, '0');
+      const b = document.createElement('button');
+      b.dataset.full = path(k);
+      b.innerHTML = `<img loading="lazy" src="${thumb(k)}" alt="${label} ${i}"><span>${label} ${i}</span>`;
+      g.appendChild(b);
+    }
   }
+  fill('albumGrid', 31, k => `album/page-${k}.jpg`, k => `album/thumbs/page-${k}.jpg`, 'Sheet');
+  fill('deckGrid', 38, k => `slides/slide-${k}.jpg`, k => `slides/thumbs/slide-${k}.jpg`, 'Slide', [5, 6]);
 
-  const deck = document.getElementById('deckGrid');
-  for (let i = 1; i <= 38; i++) {
-    if (i === 5 || i === 6) continue;
-    const n = String(i).padStart(2, '0');
-    const b = document.createElement('button');
-    b.dataset.full = `slides/slide-${n}.jpg`;
-    b.innerHTML = `<img loading="lazy" src="slides/thumbs/slide-${n}.jpg" alt="Presentation slide ${i}"><span>Slide ${i}</span>`;
-    deck.appendChild(b);
+  // StepSet slider
+  const slides = [...document.querySelectorAll('#ssTrack .slide')];
+  const dots = [...document.querySelectorAll('#ssDots i')];
+  let cur = 0;
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    dots.forEach((d, j) => d.classList.toggle('on', j === cur));
   }
+  document.getElementById('ssPrev').onclick = () => go(cur - 1);
+  document.getElementById('ssNext').onclick = () => go(cur + 1);
+  dots.forEach((d, j) => d.onclick = () => go(j));
+  let sx = null;
+  const track = document.getElementById('ssTrack');
+  track.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  track.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
 
   // lightbox, grouped by section
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cnt = lb.querySelector('.count');
@@ -431,9 +468,9 @@
   function show() { lbImg.src = group[idx].dataset.full; cnt.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : ''; }
   document.querySelectorAll('[data-full]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const parent = btn.closest('.gallery, .album, .boards');
+      const parent = btn.closest('.gallery, .album, .track') || btn.parentElement;
       group = [...parent.querySelectorAll('[data-full]')];
-      idx = group.indexOf(btn); show(); lb.classList.add('open');
+      idx = Math.max(0, group.indexOf(btn)); show(); lb.classList.add('open');
     });
   });
   const close = () => { lb.classList.remove('open'); lbImg.src = ''; };
@@ -449,7 +486,6 @@
     if (e.key === 'ArrowLeft') step(-1);
   });
 
-  // nav background on scroll
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('solid', window.scrollY > window.innerHeight * 0.8);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
