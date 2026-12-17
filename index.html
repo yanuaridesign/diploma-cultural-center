@@ -18,12 +18,13 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:300;color:var(--ink);background:var(--paper);line-height:1.55;font-size:18px}
+  body{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:300;color:var(--ink);background:var(--paper);line-height:1;font-size:18px}
   img{display:block;max-width:100%}
   a{color:inherit}
   strong{font-weight:600}
   .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-  h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+  h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+  p + p{margin-top:14px}
   .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.08em;padding:4px 12px}
 
   nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;color:#fff;transition:background .3s,color .3s}
@@ -45,7 +46,7 @@
   .fact{padding:28px 24px 28px 0}
   .fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
   .fact .k{font-size:14px;color:var(--deep);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:4px}
-  .fact .v{font-size:24px;font-weight:400;line-height:1.2}
+  .fact .v{font-size:24px;font-weight:400;line-height:1}
 
   .band{position:relative;background:var(--peach-light);overflow:hidden}
   .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0}
@@ -62,14 +63,14 @@
   .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:start}
   .intro h2{font-size:clamp(38px,4.4vw,60px);margin-top:16px}
   .intro p + p{margin-top:16px}
-  .intro .lead{font-size:23px;line-height:1.45;font-weight:400}
+  .intro .lead{font-size:23px;line-height:1;font-weight:400}
 
   .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--peach);margin-top:64px}
   .zone{padding:22px 20px}
   .zone + .zone{border-left:2px solid var(--peach)}
   .zone .n{font-size:40px;font-weight:700;color:var(--orange);line-height:1}
   .zone h3{font-size:19px;margin:10px 0 6px}
-  .zone p{font-size:16px;color:var(--muted);line-height:1.45}
+  .zone p{font-size:16px;color:var(--muted);line-height:1}
 
   .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
   .sec-head h2{font-size:clamp(36px,4vw,56px);margin-top:14px}
@@ -90,6 +91,7 @@
 
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .pair button,.figure button{border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+  .pair img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff}
   .cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:16px}
   .cap strong{text-transform:uppercase}
   .cap span{color:var(--muted)}
@@ -102,8 +104,11 @@
   .figure{border:2px solid var(--peach);background:#fff}
 
   .split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .card{background:#fff;padding:22px;border-left:4px solid var(--orange)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+  .card{background:#fff;display:flex;flex-direction:column}
+  .card button{border:0;padding:0;background:none;cursor:zoom-in}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .card .cb{border-left:4px solid var(--orange);padding:16px 0 0 16px;margin-top:16px}
   .stack{display:grid;gap:18px}
 
   .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(220px,26vw,340px);gap:14px}
@@ -165,7 +170,8 @@
     .intro,.pair,.split,.charts,.levels{grid-template-columns:1fr;gap:32px}
     .zones{grid-template-columns:1fr 1fr}
     .zone + .zone{border-left:0}
-    .stats,.cards{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .cards{grid-template-columns:1fr}
     .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
     .gallery .w2,.gallery .w3,.gallery .w4{grid-column:span 1}
     .sec-head{flex-direction:column;align-items:start}
@@ -313,33 +319,19 @@
       <div class="level"><div class="n">Level 2</div><h3>Creative and intellectual work</h3><p>A visual art zone with equipment, coworking for work and study, a media zone for creating digital content, a library and education block with reading places, and a quiet work room.</p></div>
       <div class="level"><div class="n">Level 3 · Mezzanine</div><h3>Exhibition and staff</h3><p>An exhibition area for creative work, overlooking the floor below, and an administrative area for the center’s staff.</p></div>
     </div>
-    <div class="pair" style="margin-top:56px">
-      <div><button data-full="slides/slide-18.jpg"><img loading="lazy" src="slides/thumbs/slide-18.jpg" alt="Furnishing plans"></button><div class="cap"><strong>Furnishing plans</strong><span>Levels 1–3</span></div></div>
-      <div><button data-full="renders/render-09.jpg"><img loading="lazy" src="renders/render-09-sm.jpg" alt="Level 2 with the mezzanine above"></button><div class="cap"><strong>Level 2 and mezzanine</strong><span>Visualisation</span></div></div>
-    </div>
   </div>
 </section>
 
 <section id="interventions">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="tag">Interventions</span><h2>Small changes, big shift</h2></div>
-      <p>The building’s strengths were kept: the open plan, the freight lift, the service stairs and the zigzag ceiling.</p>
-    </div>
-    <div class="split">
-      <div class="stack">
-        <div class="figure"><button data-full="slides/slide-13.jpg"><img loading="lazy" src="slides/thumbs/slide-13.jpg" alt="Demolition plans"></button></div>
-        <div class="figure"><button data-full="slides/slide-15.jpg"><img loading="lazy" src="slides/thumbs/slide-15.jpg" alt="Replanning plans"></button></div>
-        <div><button style="border:0;padding:0;background:none;cursor:zoom-in;width:100%" data-full="renders/render-02.jpg"><img loading="lazy" src="renders/render-02-sm.jpg" alt="Café that becomes a shelter"></button><div class="cap"><strong>Café and shelter</strong><span>Visualisation</span></div></div>
-      </div>
-      <div class="cards">
-        <div class="card"><h3>Accessible entrance</h3><p>The old entrance did not meet inclusion requirements, so it was replaced with a ramp and easier stairs. Level 1 includes an accessible toilet.</p></div>
-        <div class="card"><h3>Café that becomes a shelter</h3><p>The centre of level 1 turns into a protected zone: partitions with sliding doors on rails close automatically during an alarm.</p></div>
-        <div class="card"><h3>New mezzanine</h3><p>The high ceiling of level 2 made room for a balcony level with a view down to the floor below. Spiral stairs link the levels inside each zone.</p></div>
-        <div class="card"><h3>Ceiling and light</h3><p>The zigzag ceiling relief was kept with a slatted ceiling and built-in linear lights that follow its geometry, plus pendant lights over work areas.</p></div>
-        <div class="card"><h3>Floors</h3><p>Poured epoxy terrazzo in high-traffic areas, wood-texture laminate in quieter spaces such as the reading places around columns, tiles in the toilets.</p></div>
-        <div class="card"><h3>Walls</h3><p>Light walls with accents in Corten steel and steel on the moving partitions, herringbone tiles in the café and MDF, all referring back to the historic facade.</p></div>
-      </div>
+    <span class="tag">Interventions</span>
+    <div class="cards">
+        <div class="card"><button data-full="mini/entrance.jpg"><img loading="lazy" src="mini/entrance.jpg" alt="Plan of the new entrance with ramp and stairs"></button><div class="cb"><h3>Accessible entrance</h3><p>The old entrance did not meet inclusion requirements, so it was replaced with a ramp and easier stairs. Level 1 includes an accessible toilet.</p></div></div>
+        <div class="card"><button data-full="mini/shelter.jpg"><img loading="lazy" src="mini/shelter.jpg" alt="Café with partitions closed in shelter mode"></button><div class="cb"><h3>Café that becomes a shelter</h3><p>The centre of level 1 turns into a protected zone: partitions with sliding doors on rails close automatically during an alarm.</p></div></div>
+        <div class="card"><button data-full="mini/mezzanine.jpg"><img loading="lazy" src="mini/mezzanine.jpg" alt="Exhibition area on the mezzanine"></button><div class="cb"><h3>New mezzanine</h3><p>The high ceiling of level 2 made room for a balcony level with a view down to the floor below. Spiral stairs link the levels inside each zone.</p></div></div>
+        <div class="card"><button data-full="mini/ceiling.jpg"><img loading="lazy" src="mini/ceiling.jpg" alt="Slatted ceiling with linear lights"></button><div class="cb"><h3>Ceiling and light</h3><p>The zigzag ceiling relief was kept with a slatted ceiling and built-in linear lights that follow its geometry, plus pendant lights over work areas.</p></div></div>
+        <div class="card"><button data-full="mini/floors.jpg"><img loading="lazy" src="mini/floors.jpg" alt="Reading place around a column"></button><div class="cb"><h3>Floors</h3><p>Poured epoxy terrazzo in high-traffic areas, wood-texture laminate in quieter spaces such as the reading places around columns, tiles in the toilets.</p></div></div>
+        <div class="card"><button data-full="mini/walls.jpg"><img loading="lazy" src="mini/walls.jpg" alt="Café wall with herringbone tiles and arches"></button><div class="cb"><h3>Walls</h3><p>Light walls with accents in Corten steel and steel on the moving partitions, herringbone tiles in the café and MDF, all referring back to the historic facade.</p></div></div>
     </div>
   </div>
 </section>
@@ -470,7 +462,7 @@
   function show() { lbImg.src = group[idx].dataset.full; cnt.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : ''; }
   document.querySelectorAll('[data-full]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const parent = btn.closest('.gallery, .album, .track') || btn.parentElement;
+      const parent = btn.closest('.gallery, .album, .track, .cards, .pair') || btn.parentElement;
       group = [...parent.querySelectorAll('[data-full]')];
       idx = Math.max(0, group.indexOf(btn)); show(); lb.classList.add('open');
     });
