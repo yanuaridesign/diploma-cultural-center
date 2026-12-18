@@ -159,6 +159,9 @@
   .final .tag{background:#fff}
   .final button{border:0;padding:0;background:none;cursor:zoom-in;width:100%;box-shadow:0 30px 60px rgba(120,60,20,.25)}
   .final p{color:#fff;margin-top:18px;font-size:18px;font-weight:400}
+  .final .proof{margin-top:28px}
+  .final .proof .proof-btn{width:auto;padding:14px 26px;box-shadow:none;background:#fff;color:var(--ink);border:2px solid #fff;cursor:pointer;font-family:inherit}
+  .final .proof .proof-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
   footer{padding:56px 0 70px;font-size:16px;color:var(--muted)}
   footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -366,6 +369,7 @@
     <h2>The board that won</h2>
     <button data-full="boards/board-competition.jpg"><img loading="lazy" src="boards/board-competition-sm.jpg" alt="Competition board"></button>
     <p>Diploma of the 1st degree, Interior category · XXX International Review-Competition of Diploma Projects, Lviv 2025</p>
+    <div class="proof"><button class="btn proof-btn" data-full="extra/award-diploma.jpg">View the award diploma</button></div>
   </div>
 </section>
 
@@ -419,10 +423,10 @@
   // lightbox, grouped by section
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cnt = lb.querySelector('.count');
   let group = [], idx = 0;
-  function show() { lbImg.src = group[idx].dataset.full; cnt.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : ''; }
+  function show() { lbImg.src = group[idx].dataset.full; cnt.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : ''; lb.querySelector('.prev').style.display = lb.querySelector('.next').style.display = group.length > 1 ? '' : 'none'; }
   document.querySelectorAll('[data-full]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const parent = btn.closest('.gallery, .album, .track, .cards, .pair') || btn.parentElement;
+      const parent = btn.closest('.gallery, .album, .track, .cards, .pair, .proof') || btn.parentElement;
       group = [...parent.querySelectorAll('[data-full]')];
       idx = Math.max(0, group.indexOf(btn)); show(); lb.classList.add('open');
     });
