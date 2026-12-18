@@ -60,7 +60,7 @@
   section{padding:110px 0}
   .tight{padding-top:0}
   .soft{background:var(--peach-light)}
-  .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:end}
+  .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:last baseline}
   .intro h2{font-size:clamp(34px,3.6vw,52px);margin-top:16px}
   .intro p + p{margin-top:16px}
   .intro .lead{font-size:23px;line-height:1;font-weight:400}
@@ -76,6 +76,7 @@
   .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
   .sec-head h2{font-size:clamp(36px,4vw,56px);margin-top:14px}
   .sec-head p{max-width:440px;color:var(--muted)}
+  .sec-head:has(> p){align-items:last baseline}
 
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid var(--peach);padding-top:36px}
   .stats .big{font-size:88px;font-weight:700;line-height:1;color:var(--orange)}
