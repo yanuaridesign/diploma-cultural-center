@@ -143,6 +143,15 @@
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
   .btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
   .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .lang{position:relative}
+  .lang summary{list-style:none;cursor:pointer}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"▾";margin-left:2px}
+  .lang[open] summary::after{content:"▴"}
+  .lang .menu{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:180px;background:#fff;border:2px solid var(--ink);z-index:5;display:flex;flex-direction:column}
+  .lang .menu a{padding:12px 18px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+  .lang .menu a + a{border-top:1px solid var(--line)}
+  .lang .menu a:hover{background:var(--peach)}
 
   .final{padding:100px 0 120px}
   .final .wrap{text-align:center}
@@ -336,7 +345,13 @@
       <div><span class="tag">Drawings album</span><h2>The full album, 31 sheets</h2></div>
       <div class="btns">
         <a class="btn" href="Buhaieva_Yana_Bachelor_Thesis_Album.pdf" download>Download album (PDF)</a>
-        <a class="btn ghost" href="https://er.nau.edu.ua/handle/NAU/67526" target="_blank" rel="noopener">Read the paper</a>
+        <details class="lang" id="paperMenu">
+          <summary class="btn ghost">Read the paper</summary>
+          <div class="menu">
+            <a href="thesis/Buhaieva_Yana_Thesis_2025_EN.pdf" target="_blank" rel="noopener">English</a>
+            <a href="thesis/Buhaieva_Yana_Thesis_2025_UA.pdf" target="_blank" rel="noopener" lang="uk">Українська</a>
+          </div>
+        </details>
       </div>
     </div>
     <p style="color:var(--muted);max-width:760px;margin:-16px 0 36px">Site plan, zoning and furnishing plans for three levels, finishes, lighting, wall elevations, furniture specs and StepSet drawings.</p>
@@ -424,6 +439,9 @@
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
   });
+
+  const pm = document.getElementById('paperMenu');
+  document.addEventListener('click', e => { if (pm.open && !pm.contains(e.target)) pm.open = false; });
 
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('solid', window.scrollY > window.innerHeight * 0.8);
