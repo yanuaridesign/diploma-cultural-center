@@ -77,6 +77,10 @@
   .sec-head h2{font-size:clamp(36px,4vw,56px);margin-top:14px}
   .sec-head p{max-width:440px;color:var(--muted)}
   .sec-head:has(> p){align-items:last baseline}
+  @media (min-width:901px){
+    .sec-head .btns{flex-wrap:nowrap;flex:none}
+    .zone h3,.card.plain h3{min-height:2em;display:flex;align-items:flex-end}
+  }
 
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid var(--peach);padding-top:36px}
   .stats .big{font-size:88px;font-weight:700;line-height:1;color:var(--orange)}
@@ -444,6 +448,19 @@
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
   });
+
+  // put the bottom of buttons and slider controls on the baseline of the heading text next to them
+  function baseline(el) { const m = document.createElement('span'); m.style.cssText = 'display:inline-block;width:0;height:0'; el.appendChild(m); const y = m.getBoundingClientRect().top; m.remove(); return y; }
+  function alignControls() {
+    document.querySelectorAll('.sec-head').forEach(h => {
+      const side = h.querySelector(':scope > .btns, :scope > .ctrl'); if (!side) return;
+      side.style.transform = '';
+      if (getComputedStyle(h).flexDirection === 'column') return;
+      const ref = [...h.firstElementChild.children].filter(e => e.textContent.trim()).pop();
+      side.style.transform = `translateY(${baseline(ref) - side.getBoundingClientRect().bottom}px)`;
+    });
+  }
+  alignControls(); document.fonts && document.fonts.ready.then(alignControls); window.addEventListener('resize', alignControls);
 
   const pm = document.getElementById('paperMenu');
   document.addEventListener('click', e => { if (pm.open && !pm.contains(e.target)) pm.open = false; });
